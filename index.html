@@ -367,32 +367,23 @@ nav {
 .badge-out{border:1px solid var(--border2);color:var(--muted)}
 
 /* ── EDUCATION ──────────────────────────────────── */
-.edu-list{display:flex;flex-direction:column}
-.edu-row {
-  display:grid;
-  grid-template-columns:190px 1fr;
-  gap:2rem;
-  padding:2.1rem 0;
-  border-top:1px solid var(--border);
+@media(max-width:860px){ main>section{scroll-margin-top:100px} }
+.edu-list{display:flex;flex-direction:column;width:100%;max-width:960px;margin-inline:auto}
+.edu-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.5rem;row-gap:.15rem;padding:1.1rem 0}
+.edu-item+.edu-item{border-top:1px solid var(--border)}
+.edu-item>*{grid-column:1/-1}
+.edu-item>.edu-uni{grid-column:1;grid-row:1;font-family:var(--f-serif);font-weight:400;font-size:1.35rem;line-height:1.25;color:var(--tx)}
+.edu-item>.edu-when{grid-column:2;grid-row:1;align-self:center;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.edu-deg{font-family:var(--f-sans);font-weight:500;font-size:1rem;color:var(--tx)}
+.edu-place,.edu-score{font-size:.85rem;color:var(--muted)}
+.edu-course{font-size:.82rem;color:var(--muted);line-height:1.65;margin-top:.45rem}
+.edu-course strong{font-weight:600;color:var(--tx2)}
+@media(max-width:700px){
+  .edu-item{display:flex;flex-wrap:wrap;column-gap:0}
+  .edu-item>*{width:100%}
+  .edu-item>.edu-when,.edu-item>.edu-score{width:auto;font-size:.85rem}
+  .edu-item>.edu-when::after{content:'·';margin:0 .45rem}
 }
-.edu-row:last-child{border-bottom:1px solid var(--border)}
-.edu-left{display:flex;flex-direction:column;gap:0.3rem;padding-top:0.1rem}
-.edu-date{font-size:0.78rem;color:var(--dim);font-weight:500}
-.edu-school{font-family:var(--f-disp);font-size:0.82rem;font-weight:800;color:var(--ac3)}
-.edu-degree{font-family:var(--f-disp);font-size:1.05rem;font-weight:700;color:var(--tx);margin-bottom:0.2rem}
-.edu-field{font-size:0.82rem;color:var(--muted);margin-bottom:0.25rem}
-.edu-gpa{
-  display:inline-flex;align-items:center;gap:0.3rem;
-  font-family:var(--f-disp);
-  font-size:0.78rem;font-weight:800;
-  color:var(--ac3);
-  background:color-mix(in srgb, var(--ac3) 10%, transparent);
-  border:1px solid color-mix(in srgb, var(--ac3) 25%, transparent);
-  padding:0.18rem 0.65rem;border-radius:5px;
-  margin-bottom:0.85rem;
-}
-.edu-courses{font-size:0.855rem;color:var(--muted);line-height:1.75}
-.edu-courses strong{color:var(--tx2);font-weight:600}
 
 /* ── SKILLS & STACK BENTO ───────────────────────── */
 .bento {
@@ -717,7 +708,7 @@ footer {
 @media(max-width:960px){
   .hero-inner{grid-template-columns:1fr;gap:3rem}
   .flip-card{width:100%;max-width:370px;height:470px}
-  .acc-row,.edu-row{grid-template-columns:1fr;gap:0.65rem}
+  .acc-row{grid-template-columns:1fr;gap:0.65rem}
   .contact-inner{grid-template-columns:1fr;gap:3.5rem}
   nav .nav-links{display:none}
   .bento{grid-template-columns:repeat(2,1fr)}
@@ -1000,7 +991,7 @@ nav{height:56px;gap:1.5rem}
 :root:not([data-theme="dark"]){--ac1:#243B5E;--gold:#86683A;--gold-soft:#C9AC7A}
 [data-theme="dark"]{--ac1:#9DB4D6;--gold:#C9AC7A;--gold-soft:#8d7749}
 .hero-last{-webkit-text-fill-color:var(--gold);color:var(--gold)}
-.sec-head em,.contact-big em,.sec-label,.hero-eyebrow,.exp-co,.edu-school,.flip-dr{color:var(--gold)}
+.sec-head em,.contact-big em,.sec-label,.hero-eyebrow,.exp-co,.flip-dr{color:var(--gold)}
 .hero-eyebrow::before{background:var(--gold)}
 nav{border-bottom-color:var(--gold-soft)}
 .nav-links a:hover{border-bottom-color:var(--gold)}
@@ -1220,8 +1211,8 @@ main>section.view-on{display:flex;flex-direction:column;justify-content:center;m
 }
 
 /* ── 40% glass over soft shapes ─────────────────── */
-:root{--glass:40%}
-:root[data-theme="dark"]{--glass:40%}
+:root{--glass:30%}
+:root[data-theme="dark"]{--glass:30%}
 body{background-image:none}
 .side{backdrop-filter:blur(26px) saturate(170%) brightness(.66);-webkit-backdrop-filter:blur(26px) saturate(170%) brightness(.66);
   border-color:color-mix(in srgb,#fff 45%,transparent)}
@@ -1293,6 +1284,15 @@ body{background-image:none}
 :root[data-theme="dark"] .side{backdrop-filter:blur(26px) saturate(160%) brightness(1.1);-webkit-backdrop-filter:blur(26px) saturate(160%) brightness(1.1)}
 :root[data-theme="dark"] .side-links a.on{background:#C9AC7A;color:#070c16;text-shadow:none}
 @media(max-width:860px){ :root[data-theme="dark"] .side{background-color:rgba(48,40,26,.93)} }
+
+/* education: two equal entries, given room */
+.edu-list{margin-top:3rem}
+.edu-item{row-gap:.55rem;padding:2.75rem 0}
+.edu-item>.edu-uni{font-size:2.1rem;color:var(--ac1)}
+.edu-deg{font-size:1.2rem}
+.edu-place,.edu-score,.edu-item>.edu-when{font-size:1rem}
+.edu-course{font-size:.92rem;line-height:1.85;margin-top:.9rem}
+@media(max-width:700px){ .edu-item{padding:1.75rem 0} .edu-item>.edu-uni{font-size:1.65rem} .edu-deg{font-size:1.05rem} .edu-item>.edu-when,.edu-item>.edu-score,.edu-place{font-size:.9rem} }
 
   </style>
 </head>
@@ -1603,34 +1603,22 @@ body{background-image:none}
 
   <div class="edu-list">
 
-    <div class="edu-row rev d1">
-      <div class="edu-left">
-        <div class="edu-date">Aug 2025 – Dec 2026</div>
-        <div class="edu-school">University of Maryland</div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-degree">Master of Engineering — Cloud Engineering</div>
-        <div class="edu-field">A. James Clark School of Engineering · College Park, MD</div>
-        <div class="edu-gpa">GPA: 3.72 / 4.00</div>
-        <div class="edu-courses">
-          <strong>Coursework:</strong> Cloud Computing · Virtualization &amp; Containers ·
-          Linux System Administration · Networks &amp; Protocols · Python ·
-          Data Storage &amp; Databases · Cloud Security
-        </div>
-      </div>
-    </div>
+    <article class="edu-item">
+      <h3 class="edu-uni">University of Maryland</h3>
+      <p class="edu-deg">Master of Engineering · Cloud Engineering</p>
+      <p class="edu-place">A. James Clark School of Engineering · College Park, MD</p>
+      <span class="edu-when">Aug 2025 – Dec 2026</span>
+      <span class="edu-score">GPA: 3.72/4.00</span>
+      <p class="edu-course"><strong>Relevant coursework:</strong> Cloud Computing · Virtualization &amp; Containers · Linux System Administration · Networks &amp; Protocols · Python · Data Storage &amp; Databases · Cloud Security</p>
+    </article>
 
-    <div class="edu-row rev d2">
-      <div class="edu-left">
-        <div class="edu-date">2018 – 2022</div>
-        <div class="edu-school">Silicon University</div>
-      </div>
-      <div class="edu-right">
-        <div class="edu-degree">Bachelor of Technology — Computer Science Engineering</div>
-        <div class="edu-field">Silicon University · India</div>
-        <div class="edu-gpa">CGPA: 7.4 / 10</div>
-      </div>
-    </div>
+    <article class="edu-item">
+      <h3 class="edu-uni">Silicon University</h3>
+      <p class="edu-deg">Bachelor of Technology · Computer Science Engineering</p>
+      <p class="edu-place">India</p>
+      <span class="edu-when">2018–2022</span>
+      <span class="edu-score">CGPA: 7.4/10</span>
+    </article>
 
   </div>
 </section>
