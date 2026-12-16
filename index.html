@@ -877,29 +877,17 @@ footer {
 .yml-legend i{width:9px;height:9px;border-radius:2px;display:block}
 
 /* ── CREDENTIALS ────────────────────────────────── */
-.cred-strip{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:12px;
-  overflow:hidden;margin-bottom:1.5rem;background:var(--surface)}
-.cred-stat{flex:1 1 150px;padding:1rem 1.25rem;border-right:1px solid var(--border)}
-.cred-stat:last-child{border-right:none}
-.cred-stat-n{font-family:var(--f-disp);font-size:1.7rem;font-weight:800;line-height:1;color:var(--tx)}
-.cred-stat-l{font-size:0.72rem;color:var(--muted);margin-top:.3rem}
-.cred-tier{font-family:var(--f-disp);font-size:0.66rem;font-weight:700;text-transform:uppercase;
-  letter-spacing:.14em;color:var(--dim);margin:1.35rem 0 .25rem;display:flex;align-items:center;gap:.8rem}
-.cred-tier::after{content:'';flex:1;height:1px;background:var(--border)}
-.cred-tier.first{margin-top:0}
-.cred-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1rem;
-  padding:0.72rem 0.6rem 0.72rem 0.2rem;border-bottom:1px solid var(--border);
-  text-decoration:none;color:inherit;transition:all .18s var(--ease);border-radius:6px}
-.cred-row:hover{background:var(--bg2);padding-left:.75rem;padding-right:.75rem}
-.cred-dot{width:8px;height:8px;border-radius:50%}
-.cred-main{min-width:0}
-.cred-name{display:block;font-family:var(--f-disp);font-weight:700;font-size:0.94rem;color:var(--tx);line-height:1.35}
-.cred-meta{display:block;font-size:0.76rem;color:var(--muted);margin-top:.1rem}
-.cred-code{font-family:var(--f-mono);font-size:0.68rem;color:var(--dim);
-  border:1px solid var(--border);border-radius:5px;padding:.14rem .45rem;white-space:nowrap}
-.cred-verify{font-family:var(--f-disp);font-size:0.74rem;font-weight:700;color:var(--muted);
-  white-space:nowrap;transition:color .18s var(--ease)}
-.cred-row:hover .cred-verify{color:var(--ac1)}
+.cred-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cred-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:1rem;row-gap:.2rem;
+  padding:15px;background:var(--surface);border:1px solid var(--border);border-radius:4px;color:inherit;transition:border-color .15s}
+.cred-card:hover,.cred-card:focus-visible{border-color:var(--ac1)}
+.cred-card:focus-visible{outline:2px solid var(--ac1);outline-offset:2px}
+.cred-level{grid-column:1/-1;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.cred-name{grid-column:1;font-family:var(--f-sans);font-weight:700;font-size:.95rem;line-height:1.35;color:var(--tx)}
+.cred-meta{grid-column:1;font-size:.8rem;color:var(--muted)}
+.cred-verify{grid-column:2;grid-row:2/4;align-self:end;font-size:.8rem;font-weight:700;color:var(--ac1);white-space:nowrap}
+.cred-card:hover .cred-verify{text-decoration:underline}
+@media(max-width:700px){ .cred-grid{grid-template-columns:minmax(0,1fr)} }
 
 /* ── RECOGNITION ────────────────────────────────── */
 .awd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.1rem}
@@ -925,11 +913,6 @@ footer {
   .yml-wrap::after{content:'';position:absolute;top:2.6rem;right:0;bottom:0;width:36px;
     background:linear-gradient(to right,transparent,var(--code-bg));pointer-events:none}
   .yml-code{font-size:0.72rem}
-}
-@media(max-width:620px){
-  .cred-row{grid-template-columns:auto 1fr;gap:.7rem}
-  .cred-code,.cred-verify{grid-column:2;justify-self:start;margin-top:.35rem}
-  .cred-verify{color:var(--ac1)}
 }
 
 /* pre-existing mobile overflow: long unbreakable contact strings set the grid min-content width */
@@ -992,10 +975,10 @@ nav{height:56px;gap:1.5rem}
 .modal-proj{border-radius:8px}
 .pm-name{font-family:var(--f-serif);font-weight:400;font-size:1.6rem}
 .pm-fig img{display:block;width:100%;border:1px solid var(--border);border-radius:4px;margin-bottom:1rem}
-.awd,.case-card,.yml-wrap,.cred-strip,.btag,.ptag,.strength-pill,.pm-link,.pm-metrics{border-radius:4px}
+.awd,.case-card,.yml-wrap,.btag,.ptag,.strength-pill,.pm-link,.pm-metrics{border-radius:4px}
 .awd::before{width:2px}
 .case-head{background:var(--bg2);border-bottom-color:var(--border)}
-.awd-name,.contact-big,.cred-stat-n{font-family:var(--f-serif);font-weight:400}
+.awd-name,.contact-big{font-family:var(--f-serif);font-weight:400}
 .contact-big{font-size:clamp(2rem,3.4vw,2.8rem)}.contact-big em{color:var(--ac1);font-style:italic}
 .contact-inner{gap:4rem}
 .badge-fill{background:var(--ac1);color:var(--bg)}
@@ -1128,25 +1111,213 @@ nav :focus-visible{outline-color:var(--nav-hi)}
 .arr{fill:var(--d-edge)}
 .topo-tip{background:var(--d-tip);color:var(--d-tiptx)}
 
+/* ── SIDEBAR LAYOUT ─────────────────────────────── */
+:root,:root[data-theme]{--side:236px;--pad:max(clamp(1.25rem,3.5vw,3.25rem),calc((100vw - var(--side) - 1060px) / 2))}
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);z-index:200;display:flex;flex-direction:column;
+  padding:1.5rem .9rem 1rem;background:var(--nav-bg);color:var(--nav-fg);overflow-y:auto}
+.side-brand{display:block;text-align:center;padding-bottom:1.1rem;margin-bottom:.9rem;border-bottom:1px solid color-mix(in srgb,var(--nav-fg) 35%,transparent)}
+.side-brand strong{display:block;font-family:var(--f-serif);font-weight:400;font-size:1.5rem;line-height:1.2}
+.side-brand small{display:block;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;margin-top:.35rem;opacity:.85}
+.side-menu{display:none}
+.side-links{display:flex;flex-direction:column;gap:2px}
+.side-links a{display:flex;align-items:center;gap:.85rem;padding:.55rem .8rem;border-radius:4px;font-size:.92rem}
+.side-links a:hover{background:color-mix(in srgb,var(--nav-fg) 10%,transparent)}
+.side-links a.on{background:color-mix(in srgb,var(--nav-fg) 18%,transparent);color:var(--nav-hi)}
+.side-links svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.side-foot{margin-top:auto;padding-top:.8rem;border-top:1px solid color-mix(in srgb,var(--nav-fg) 35%,transparent)}
+.side .nav-right{justify-content:center;gap:.9rem}
+.side .nav-icon,.side .theme-btn{border:none;color:var(--nav-fg)}
+.side .nav-icon:hover,.side .theme-btn:hover{color:var(--nav-hi);background:none}
+.side :focus-visible{outline:2px solid var(--nav-hi);outline-offset:-2px}
+main,footer{margin-left:var(--side)}
+main{min-height:calc(100vh - 70px)}
+main>section{display:none}
+main>section.view-on,main>#hero{border-bottom:none}
+main>section.view-on{display:block;animation:view .25s ease}
+@keyframes view{from{opacity:0}to{opacity:1}}
+.rev{opacity:1;transform:none;transition:none}
+
+#hero{padding-top:2.25rem;padding-bottom:1.5rem}
+.hero-inner{grid-template-columns:minmax(0,1fr) 290px;gap:2.5rem;align-items:start}
+.hero-eyebrow{margin-bottom:.6rem}.hero-eyebrow::before{display:none}
+.hero-name-block{margin:0 0 .2rem;font-weight:400;line-height:1.05}
+.hero-tag{font-family:var(--f-serif);font-size:1.8rem;line-height:1.2;margin-bottom:.9rem}
+.hero-desc{max-width:560px;line-height:1.65;margin-bottom:1.25rem}
+.hero-ctas{margin-bottom:1.75rem}
+.hero-stats{gap:0}
+.hstat{padding:0 2rem;border-left:1px solid var(--border2)}
+.hstat:first-child{padding-left:0;border-left:none}
+.flip-card{width:290px;height:380px}
+.featured{margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--gold-soft)}
+.featured h2{font-family:var(--f-serif);font-size:1.6rem;margin-bottom:.8rem}
+.feat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.feat{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;text-align:left;padding:15px;
+  background:var(--surface);border:1px solid var(--border);border-radius:4px}
+.feat:hover{border-color:var(--ac1)}
+.feat-name{font-family:var(--f-serif);font-size:1.3rem;line-height:1.15;padding-right:2.4rem}
+.feat-kind{font-size:.76rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.feat-text{font-size:.86rem;color:var(--muted);line-height:1.5}
+.feat-cta{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--ac1)}
+.feat svg{position:absolute;top:14px;right:14px;width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.3}
+
+@media(max-width:1100px){
+  .feat-grid{grid-template-columns:minmax(0,1fr)}
+  .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  :root,:root[data-theme]{--side:0px}
+  .side{position:sticky;inset:auto;top:0;width:auto;max-height:100vh;padding:.6rem 1rem}
+  .side-top{display:flex;align-items:center;justify-content:space-between}
+  .side-brand{text-align:left;border:none;padding:0;margin:0}
+  .side-brand small{display:none}
+  .side-menu{display:block;font-size:1.3rem;padding:.2rem .5rem}
+  .side-links,.side-foot{display:none}
+  .side.open .side-links{display:flex;margin-top:.5rem}
+  .side.open .side-foot{display:block;margin-top:.5rem}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}
+  .flip-card{justify-self:center}
+  .hero-stats{gap:1.25rem}
+  .hstat,.hstat:first-child{padding:0;border:none}
+}
+@media(max-width:560px){ .proj-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ── centred content, floating glass navigation ─── */
+:root,:root[data-theme]{--side:264px;--pad:max(clamp(1.25rem,3vw,3rem),calc((100vw - var(--side) - 1000px) / 2))}
+:root{--nav-bg:#16233a;--nav-fg:#F6E2B8;--nav-hi:#FFFFFF;--glass:66%}
+:root[data-theme="dark"]{--nav-bg:#C9AC7A;--nav-fg:#070c16;--nav-hi:#000000;--glass:72%}
+body{background-image:radial-gradient(circle 420px at 0 12%,color-mix(in srgb,var(--gold) 28%,transparent),transparent),
+  radial-gradient(circle 480px at 6% 92%,color-mix(in srgb,#243B5E 30%,transparent),transparent);background-attachment:fixed}
+.side{inset:14px auto 14px 14px;width:236px;border-radius:20px;
+  background:color-mix(in srgb,var(--nav-bg) var(--glass),transparent);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid color-mix(in srgb,#fff 28%,transparent);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.55),inset 0 1px 0 color-mix(in srgb,#fff 25%,transparent)}
+.side-links a.on{background:color-mix(in srgb,var(--nav-bg) 70%,transparent);font-weight:700}
+
+footer{justify-content:center;border-top:none;padding-top:.75rem;padding-bottom:1rem}
+main{min-height:calc(100vh - 52px)}
+main>section.view-on{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 52px);padding-top:2rem;padding-bottom:1rem}
+.sec-label,.sec-head,.sec-sub{text-align:center}
+.sec-label{justify-content:center}
+.sec-sub{margin-left:auto;margin-right:auto}
+.strengths-row,.yml-legend{justify-content:center}
+.contact-inner{align-items:center}
+.contact-inner .sec-label{text-align:left;justify-content:flex-start}
+
+.hero-inner{grid-template-columns:minmax(0,1fr) 310px;gap:3.5rem;align-items:center;width:100%}
+.edu-list{margin-top:1.5rem}
+.hero-name-block{margin-bottom:.6rem}
+.hero-subtitle{margin-bottom:1.25rem}
+.hero-desc{max-width:600px;margin-bottom:1.5rem}
+.hero-desc p+p{margin-top:.7rem}
+.flip-card{width:310px;height:420px}
+
+@media(max-width:860px){
+  :root,:root[data-theme]{--side:0px}
+  .side{inset:auto;top:8px;width:auto;margin:8px 10px 0;border-radius:16px;max-height:calc(100vh - 16px)}
+  main>section.view-on{min-height:0}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ── 40% glass over soft shapes ─────────────────── */
+:root{--glass:40%}
+:root[data-theme="dark"]{--glass:40%}
+body{background-image:none}
+.side{backdrop-filter:blur(26px) saturate(170%) brightness(.66);-webkit-backdrop-filter:blur(26px) saturate(170%) brightness(.66);
+  border-color:color-mix(in srgb,#fff 45%,transparent)}
+:root[data-theme="dark"] .side{backdrop-filter:blur(26px) saturate(160%) brightness(1.12);-webkit-backdrop-filter:blur(26px) saturate(160%) brightness(1.12)}
+.side-brand,.side-links a{text-shadow:0 1px 2px rgba(0,0,0,.25)}
+:root[data-theme="dark"] .side-brand,:root[data-theme="dark"] .side-links a{text-shadow:none}
+
+/* ── bigger section titles ──────────────────────── */
+.sec-label{font-size:.9rem;margin-bottom:.8rem}
+.sec-head{font-size:clamp(2.2rem,3.6vw,3.1rem);margin-bottom:.8rem}
+
+/* ── overview spread across the space ───────────── */
+#hero{--pad:clamp(1.25rem,5vw,5.5rem)}
+.hero-inner{max-width:1280px;margin:0 auto;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(2.5rem,7vw,7rem)}
+.hero-first,.hero-last{font-size:clamp(3rem,5.4vw,5rem)}
+.hero-eyebrow{margin-bottom:1rem}
+.hero-subtitle{margin-bottom:1.75rem}
+.hero-desc{max-width:660px;line-height:1.75;margin-bottom:2.25rem}
+.hero-desc p+p{margin-top:1rem}
+.hero-ctas{gap:1.1rem;margin-bottom:2.75rem}
+.hero-stats{justify-content:space-between;max-width:660px}
+.hstat-n{font-size:2.4rem}
+.flip-card{width:360px;height:490px}
+.flip-front,.flip-back{border-radius:22px}
+
+/* ── softer buttons ─────────────────────────────── */
+.btn-fill,.btn-line,.cv-btn,.pm-link,.yml-copy{border-radius:999px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s}
+.btn-fill,.btn-line,.cv-btn{padding:.75rem 1.6rem}
+.btn-fill,.cv-btn{background:color-mix(in srgb,var(--ac1) 90%,var(--surface));box-shadow:0 8px 20px -12px color-mix(in srgb,var(--ac1) 80%,transparent)}
+.btn-line{background:color-mix(in srgb,var(--surface) 70%,transparent);border-color:var(--border)}
+.btn-fill:hover,.btn-line:hover,.cv-btn:hover{opacity:1;transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.35)}
+.side-links a{border-radius:12px;transition:background .25s,color .25s}
+.cv-inp,.cv-ta{border-radius:14px}
+.proj-card,.cred-card,.case-card,.awd,.yml-wrap,.modal-proj{border-radius:16px}
+.strength-pill{border-radius:999px}
+
+/* ── soft, smooth dropdowns ─────────────────────── */
+#experience.view-on,#leadership.view-on{justify-content:flex-start;padding-top:9vh}
+.exp-list{gap:14px}
+.acc-row,.acc-row:last-child,.acc-row.open{margin-left:0;padding:0 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  box-shadow:0 10px 30px -24px rgba(0,0,0,.35);transition:border-color .35s var(--ease),box-shadow .35s var(--ease)}
+.acc-row.open{border-color:var(--gold-soft);box-shadow:0 18px 40px -26px rgba(0,0,0,.4)}
+.acc-left{padding-top:1.5rem;padding-left:0}
+.acc-header{padding:1.5rem 0 1.25rem;border-radius:14px}
+.acc-header:hover{background:none}
+.acc-chevron{border-radius:50%;width:32px;height:32px}
+.acc-body,.acc-row.open .acc-body{display:grid;max-height:none;padding-bottom:0}
+.acc-body{grid-template-rows:0fr;opacity:0;visibility:hidden;
+  transition:grid-template-rows .45s var(--ease),opacity .3s var(--ease),visibility 0s .45s}
+.acc-row.open .acc-body{grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .45s var(--ease),opacity .45s var(--ease) .08s}
+.acc-inner{overflow:hidden;min-height:0}
+.acc-inner>:last-child{margin-bottom:1.5rem}
+.exp-env{border-radius:14px}
+@media(max-width:860px){
+  body::before{display:none}
+  .side{--glass:82%}
+  .hero-inner{grid-template-columns:minmax(0,1fr)}
+  .hero-stats{justify-content:flex-start}
+  .flip-card{width:100%;max-width:360px}
+}
+
+/* ── cracked crystal pane ───────────────────────── */
+:root{--crystal:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20236%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cpolygon%20points%3D%22196%2C150%20246%2C171%20216%2C231%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%22292%2C202%20351%2C201%20290%2C381%20251%2C307%22%20fill%3D%22%23fff%22%20opacity%3D%220.05%22/%3E%3Cpolygon%20points%3D%22351%2C201%20401%2C223%20274%2C473%20290%2C381%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%22290%2C381%20274%2C473%20227%2C356%20218%2C304%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%22196%2C150%20194%2C202%20148%2C195%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%22194%2C202%20207%2C253%20116%2C255%20148%2C195%22%20fill%3D%22%23fff%22%20opacity%3D%220.06%22/%3E%3Cpolygon%20points%3D%22207%2C253%20218%2C304%2061%2C295%20116%2C255%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%22148%2C195%20116%2C255%2072%2C212%20130%2C173%22%20fill%3D%22%23fff%22%20opacity%3D%220.06%22/%3E%3Cpolygon%20points%3D%22116%2C255%2061%2C295%209%2C243%2072%2C212%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%2261%2C295%2013%2C340%20-57%2C264%209%2C243%22%20fill%3D%22%23fff%22%20opacity%3D%220.01%22/%3E%3Cpolygon%20points%3D%22196%2C150%20130%2C173%20110%2C144%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.05%22/%3E%3Cpolygon%20points%3D%22130%2C173%2072%2C212%2024%2C144%20110%2C144%22%20fill%3D%22%23fff%22%20opacity%3D%220.06%22/%3E%3Cpolygon%20points%3D%2272%2C212%209%2C243%20-60%2C122%2024%2C144%22%20fill%3D%22%23fff%22%20opacity%3D%220.08%22/%3E%3Cpolygon%20points%3D%22196%2C150%20110%2C144%20157%2C97%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%22110%2C144%2024%2C144%20116%2C46%20157%2C97%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%22196%2C150%20176%2C75%20217%2C98%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.14%22/%3E%3Cpolygon%20points%3D%22104%2C-64%20126%2C-153%20282%2C-56%20247%2C-10%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%22196%2C150%20217%2C98%20235%2C116%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.11%22/%3E%3Cpolygon%20points%3D%22235%2C116%20275%2C84%20328%2C143%20262%2C148%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%22275%2C84%20310%2C45%20395%2C138%20328%2C143%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%22262%2C148%20328%2C143%20292%2C202%20246%2C171%22%20fill%3D%22%23fff%22%20opacity%3D%220.12%22/%3E%3Cpolygon%20points%3D%22328%2C143%20395%2C138%20351%2C201%20292%2C202%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%2238%2C610%2096%2C644%2065%2C674%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.14%22/%3E%3Cpolygon%20points%3D%2296%2C644%20148%2C688%2092%2C738%2065%2C674%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%2238%2C610%2065%2C674%2034%2C664%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%2265%2C674%2092%2C738%209%2C714%2034%2C664%22%20fill%3D%22%23fff%22%20opacity%3D%220.08%22/%3E%3Cpolygon%20points%3D%2292%2C738%20144%2C789%2020%2C771%209%2C714%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%229%2C714%2020%2C771%20-163%2C743%20-91%2C705%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%22-29%2C654%20-91%2C705%20-128%2C626%20-43%2C627%22%20fill%3D%22%23fff%22%20opacity%3D%220.11%22/%3E%3Cpolygon%20points%3D%22-91%2C705%20-163%2C743%20-208%2C653%20-128%2C626%22%20fill%3D%22%23fff%22%20opacity%3D%220.08%22/%3E%3Cpolygon%20points%3D%22-163%2C743%20-232%2C785%20-290%2C665%20-208%2C653%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%2238%2C610%20-43%2C627%20-31%2C564%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.12%22/%3E%3Cpolygon%20points%3D%22-43%2C627%20-128%2C626%20-98%2C516%20-31%2C564%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%22-128%2C626%20-208%2C653%20-158%2C458%20-98%2C516%22%20fill%3D%22%23fff%22%20opacity%3D%220.04%22/%3E%3Cpolygon%20points%3D%22-208%2C653%20-290%2C665%20-215%2C397%20-158%2C458%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%2238%2C610%20-31%2C564%209%2C550%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.13%22/%3E%3Cpolygon%20points%3D%22-31%2C564%20-98%2C516%20-24%2C492%209%2C550%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%2238%2C610%209%2C550%2071%2C551%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%2238%2C610%2071%2C551%20111%2C562%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.05%22/%3E%3Cpolygon%20points%3D%22102%2C492%20154%2C446%20243%2C445%20166%2C489%22%20fill%3D%22%23fff%22%20opacity%3D%220.04%22/%3E%3Cpolygon%20points%3D%22154%2C446%20179%2C382%20332%2C418%20243%2C445%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%2238%2C610%20111%2C562%20122%2C591%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.10%22/%3E%3Cpolygon%20points%3D%22111%2C562%20166%2C489%20205%2C571%20122%2C591%22%20fill%3D%22%23fff%22%20opacity%3D%220.10%22/%3E%3Cpolyline%20points%3D%22197%2C151%20247%2C172%20293%2C203%20352%2C202%20402%2C224%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%22196%2C150%20246%2C171%20292%2C202%20351%2C201%20401%2C223%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%221.0%22%20opacity%3D%220.78%22/%3E%3Cpolyline%20points%3D%22247%2C172%20217%2C232%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.18%22/%3E%3Cpolyline%20points%3D%22246%2C171%20216%2C231%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22293%2C203%20253%2C308%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%22292%2C202%20251%2C307%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.60%22/%3E%3Cpolyline%20points%3D%22197%2C151%20217%2C232%20253%2C308%20291%2C382%20275%2C474%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.40%22/%3E%3Cpolyline%20points%3D%22196%2C150%20216%2C231%20251%2C307%20290%2C381%20274%2C473%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.72%22/%3E%3Cpolyline%20points%3D%22217%2C232%20195%2C203%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%22216%2C231%20194%2C202%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22291%2C382%20219%2C305%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%22290%2C381%20218%2C304%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22197%2C151%20195%2C203%20208%2C255%20219%2C305%20228%2C357%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22196%2C150%20194%2C202%20207%2C253%20218%2C304%20227%2C356%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.76%22/%3E%3Cpolyline%20points%3D%22208%2C255%20117%2C256%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.20%22/%3E%3Cpolyline%20points%3D%22207%2C253%20116%2C255%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.37%22/%3E%3Cpolyline%20points%3D%22219%2C305%2062%2C296%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%22218%2C304%2061%2C295%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.48%22/%3E%3Cpolyline%20points%3D%22197%2C151%20149%2C197%20117%2C256%2062%2C296%2014%2C341%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.37%22/%3E%3Cpolyline%20points%3D%22196%2C150%20148%2C195%20116%2C255%2061%2C295%2013%2C340%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.67%22/%3E%3Cpolyline%20points%3D%22149%2C197%20131%2C174%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%22148%2C195%20130%2C173%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.57%22/%3E%3Cpolyline%20points%3D%22197%2C151%20131%2C174%2073%2C213%2010%2C244%20-56%2C265%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22196%2C150%20130%2C173%2072%2C212%209%2C243%20-57%2C264%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22131%2C174%20111%2C145%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22130%2C173%20110%2C144%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%2273%2C213%2025%2C145%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%2272%2C212%2024%2C144%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.41%22/%3E%3Cpolyline%20points%3D%2210%2C244%20-59%2C123%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.27%22/%3E%3Cpolyline%20points%3D%229%2C243%20-60%2C122%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.48%22/%3E%3Cpolyline%20points%3D%22197%2C151%20111%2C145%2025%2C145%20-59%2C123%20-146%2C126%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%22196%2C150%20110%2C144%2024%2C144%20-60%2C122%20-147%2C125%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.62%22/%3E%3Cpolyline%20points%3D%22111%2C145%20158%2C98%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22110%2C144%20157%2C97%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.40%22/%3E%3Cpolyline%20points%3D%2225%2C145%20117%2C47%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%2224%2C144%20116%2C46%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22-59%2C123%2059%2C11%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.25%22/%3E%3Cpolyline%20points%3D%22-60%2C122%2058%2C10%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22197%2C151%20158%2C98%20117%2C47%2059%2C11%2030%2C-51%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22196%2C150%20157%2C97%20116%2C46%2058%2C10%2029%2C-52%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.9%22%20opacity%3D%220.54%22/%3E%3Cpolyline%20points%3D%22158%2C98%20177%2C76%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.29%22/%3E%3Cpolyline%20points%3D%22157%2C97%20176%2C75%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.53%22/%3E%3Cpolyline%20points%3D%22117%2C47%20152%2C2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22116%2C46%20151%2C1%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.40%22/%3E%3Cpolyline%20points%3D%2259%2C11%20105%2C-63%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%2258%2C10%20104%2C-64%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.60%22/%3E%3Cpolyline%20points%3D%22197%2C151%20177%2C76%20152%2C2%20105%2C-63%20127%2C-152%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22196%2C150%20176%2C75%20151%2C1%20104%2C-64%20126%2C-153%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.63%22/%3E%3Cpolyline%20points%3D%22177%2C76%20218%2C99%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22176%2C75%20217%2C98%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%22152%2C2%20247%2C51%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22151%2C1%20246%2C50%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22197%2C151%20218%2C99%20247%2C51%20248%2C-9%20283%2C-55%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.29%22/%3E%3Cpolyline%20points%3D%22196%2C150%20217%2C98%20246%2C50%20247%2C-10%20282%2C-56%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.52%22/%3E%3Cpolyline%20points%3D%22218%2C99%20236%2C117%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%22217%2C98%20235%2C116%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.57%22/%3E%3Cpolyline%20points%3D%22248%2C-9%20311%2C46%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22247%2C-10%20310%2C45%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.54%22/%3E%3Cpolyline%20points%3D%22197%2C151%20236%2C117%20276%2C85%20311%2C46%20359%2C23%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22196%2C150%20235%2C116%20275%2C84%20310%2C45%20358%2C22%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22236%2C117%20263%2C149%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22235%2C116%20262%2C148%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.54%22/%3E%3Cpolyline%20points%3D%22311%2C46%20396%2C139%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22310%2C45%20395%2C138%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.58%22/%3E%3Cpolyline%20points%3D%22197%2C151%20263%2C149%20330%2C144%20396%2C139%20461%2C127%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.41%22/%3E%3Cpolyline%20points%3D%22196%2C150%20262%2C148%20328%2C143%20395%2C138%20460%2C126%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.74%22/%3E%3Cpolyline%20points%3D%22330%2C144%20293%2C203%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%22328%2C143%20292%2C202%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22396%2C139%20352%2C202%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%22395%2C138%20351%2C201%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%2239%2C611%2097%2C646%20149%2C689%20217%2C707%20258%2C769%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%2238%2C610%2096%2C644%20148%2C688%20216%2C706%20257%2C767%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.48%22/%3E%3Cpolyline%20points%3D%2297%2C646%2066%2C675%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%2296%2C644%2065%2C674%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.57%22/%3E%3Cpolyline%20points%3D%22149%2C689%2093%2C739%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.27%22/%3E%3Cpolyline%20points%3D%22148%2C688%2092%2C738%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.50%22/%3E%3Cpolyline%20points%3D%22217%2C707%20145%2C791%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22216%2C706%20144%2C789%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%2239%2C611%2066%2C675%2093%2C739%20145%2C791%20153%2C864%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%2238%2C610%2065%2C674%2092%2C738%20144%2C789%20152%2C863%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.60%22/%3E%3Cpolyline%20points%3D%2266%2C675%2035%2C665%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.20%22/%3E%3Cpolyline%20points%3D%2265%2C674%2034%2C664%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.36%22/%3E%3Cpolyline%20points%3D%2293%2C739%2010%2C715%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%2292%2C738%209%2C714%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%2239%2C611%2035%2C665%2010%2C715%2021%2C772%20-2%2C823%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2238%2C610%2034%2C664%209%2C714%2020%2C771%20-3%2C822%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%221.0%22%20opacity%3D%220.79%22/%3E%3Cpolyline%20points%3D%2235%2C665%20-28%2C655%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%2234%2C664%20-29%2C654%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%2221%2C772%20-162%2C744%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%2220%2C771%20-163%2C743%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2239%2C611%20-28%2C655%20-90%2C706%20-162%2C744%20-231%2C786%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.38%22/%3E%3Cpolyline%20points%3D%2238%2C610%20-29%2C654%20-91%2C705%20-163%2C743%20-232%2C785%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.70%22/%3E%3Cpolyline%20points%3D%22-28%2C655%20-42%2C629%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22-29%2C654%20-43%2C627%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22-90%2C706%20-127%2C627%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22-91%2C705%20-128%2C626%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.58%22/%3E%3Cpolyline%20points%3D%2239%2C611%20-42%2C629%20-127%2C627%20-207%2C654%20-289%2C667%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2238%2C610%20-43%2C627%20-128%2C626%20-208%2C653%20-290%2C665%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.77%22/%3E%3Cpolyline%20points%3D%22-42%2C629%20-29%2C565%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.25%22/%3E%3Cpolyline%20points%3D%22-43%2C627%20-31%2C564%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22-127%2C627%20-97%2C517%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%22-128%2C626%20-98%2C516%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22-207%2C654%20-157%2C459%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22-208%2C653%20-158%2C458%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.39%22/%3E%3Cpolyline%20points%3D%2239%2C611%20-29%2C565%20-97%2C517%20-157%2C459%20-214%2C398%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.39%22/%3E%3Cpolyline%20points%3D%2238%2C610%20-31%2C564%20-98%2C516%20-158%2C458%20-215%2C397%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.71%22/%3E%3Cpolyline%20points%3D%22-29%2C565%2010%2C551%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.24%22/%3E%3Cpolyline%20points%3D%22-31%2C564%209%2C550%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.44%22/%3E%3Cpolyline%20points%3D%22-157%2C459%20-53%2C434%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.24%22/%3E%3Cpolyline%20points%3D%22-158%2C458%20-54%2C433%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2239%2C611%2010%2C551%20-22%2C493%20-53%2C434%20-72%2C369%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.41%22/%3E%3Cpolyline%20points%3D%2238%2C610%209%2C550%20-24%2C492%20-54%2C433%20-73%2C368%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.74%22/%3E%3Cpolyline%20points%3D%2210%2C551%2072%2C553%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%229%2C550%2071%2C551%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22-22%2C493%20103%2C493%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%22-24%2C492%20102%2C492%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%22-53%2C434%20155%2C447%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.21%22/%3E%3Cpolyline%20points%3D%22-54%2C433%20154%2C446%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.38%22/%3E%3Cpolyline%20points%3D%2239%2C611%2072%2C553%20103%2C493%20155%2C447%20180%2C383%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.29%22/%3E%3Cpolyline%20points%3D%2238%2C610%2071%2C551%20102%2C492%20154%2C446%20179%2C382%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.53%22/%3E%3Cpolyline%20points%3D%2272%2C553%20112%2C563%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%2271%2C551%20111%2C562%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22103%2C493%20167%2C491%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22102%2C492%20166%2C489%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%2239%2C611%20112%2C563%20167%2C491%20244%2C446%20333%2C419%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%2238%2C610%20111%2C562%20166%2C489%20243%2C445%20332%2C418%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.63%22/%3E%3Cpolyline%20points%3D%22112%2C563%20123%2C592%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22111%2C562%20122%2C591%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22167%2C491%20206%2C572%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%22166%2C489%20205%2C571%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22244%2C446%20294%2C574%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22243%2C445%20293%2C572%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.39%22/%3E%3Cpolyline%20points%3D%2239%2C611%20123%2C592%20206%2C572%20294%2C574%20373%2C529%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%2238%2C610%20122%2C591%20205%2C571%20293%2C572%20372%2C528%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%221.0%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%22123%2C592%2097%2C646%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%22122%2C591%2096%2C644%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%22206%2C572%20149%2C689%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22205%2C571%20148%2C688%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.31%22/%3E%3C/svg%3E")}
+:root[data-theme="dark"]{--crystal:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20236%20800%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cpolygon%20points%3D%22196%2C150%20246%2C171%20216%2C231%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%22292%2C202%20351%2C201%20290%2C381%20251%2C307%22%20fill%3D%22%23fff%22%20opacity%3D%220.05%22/%3E%3Cpolygon%20points%3D%22351%2C201%20401%2C223%20274%2C473%20290%2C381%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%22290%2C381%20274%2C473%20227%2C356%20218%2C304%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%22196%2C150%20194%2C202%20148%2C195%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%22194%2C202%20207%2C253%20116%2C255%20148%2C195%22%20fill%3D%22%23fff%22%20opacity%3D%220.06%22/%3E%3Cpolygon%20points%3D%22207%2C253%20218%2C304%2061%2C295%20116%2C255%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%22148%2C195%20116%2C255%2072%2C212%20130%2C173%22%20fill%3D%22%23fff%22%20opacity%3D%220.06%22/%3E%3Cpolygon%20points%3D%22116%2C255%2061%2C295%209%2C243%2072%2C212%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%2261%2C295%2013%2C340%20-57%2C264%209%2C243%22%20fill%3D%22%23fff%22%20opacity%3D%220.01%22/%3E%3Cpolygon%20points%3D%22196%2C150%20130%2C173%20110%2C144%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.05%22/%3E%3Cpolygon%20points%3D%22130%2C173%2072%2C212%2024%2C144%20110%2C144%22%20fill%3D%22%23fff%22%20opacity%3D%220.06%22/%3E%3Cpolygon%20points%3D%2272%2C212%209%2C243%20-60%2C122%2024%2C144%22%20fill%3D%22%23fff%22%20opacity%3D%220.08%22/%3E%3Cpolygon%20points%3D%22196%2C150%20110%2C144%20157%2C97%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%22110%2C144%2024%2C144%20116%2C46%20157%2C97%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%22196%2C150%20176%2C75%20217%2C98%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.14%22/%3E%3Cpolygon%20points%3D%22104%2C-64%20126%2C-153%20282%2C-56%20247%2C-10%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%22196%2C150%20217%2C98%20235%2C116%20196%2C150%22%20fill%3D%22%23fff%22%20opacity%3D%220.11%22/%3E%3Cpolygon%20points%3D%22235%2C116%20275%2C84%20328%2C143%20262%2C148%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%22275%2C84%20310%2C45%20395%2C138%20328%2C143%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%22262%2C148%20328%2C143%20292%2C202%20246%2C171%22%20fill%3D%22%23fff%22%20opacity%3D%220.12%22/%3E%3Cpolygon%20points%3D%22328%2C143%20395%2C138%20351%2C201%20292%2C202%22%20fill%3D%22%23fff%22%20opacity%3D%220.09%22/%3E%3Cpolygon%20points%3D%2238%2C610%2096%2C644%2065%2C674%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.14%22/%3E%3Cpolygon%20points%3D%2296%2C644%20148%2C688%2092%2C738%2065%2C674%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%2238%2C610%2065%2C674%2034%2C664%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%2265%2C674%2092%2C738%209%2C714%2034%2C664%22%20fill%3D%22%23fff%22%20opacity%3D%220.08%22/%3E%3Cpolygon%20points%3D%2292%2C738%20144%2C789%2020%2C771%209%2C714%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%229%2C714%2020%2C771%20-163%2C743%20-91%2C705%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%22-29%2C654%20-91%2C705%20-128%2C626%20-43%2C627%22%20fill%3D%22%23fff%22%20opacity%3D%220.11%22/%3E%3Cpolygon%20points%3D%22-91%2C705%20-163%2C743%20-208%2C653%20-128%2C626%22%20fill%3D%22%23fff%22%20opacity%3D%220.08%22/%3E%3Cpolygon%20points%3D%22-163%2C743%20-232%2C785%20-290%2C665%20-208%2C653%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%2238%2C610%20-43%2C627%20-31%2C564%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.12%22/%3E%3Cpolygon%20points%3D%22-43%2C627%20-128%2C626%20-98%2C516%20-31%2C564%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%22-128%2C626%20-208%2C653%20-158%2C458%20-98%2C516%22%20fill%3D%22%23fff%22%20opacity%3D%220.04%22/%3E%3Cpolygon%20points%3D%22-208%2C653%20-290%2C665%20-215%2C397%20-158%2C458%22%20fill%3D%22%23fff%22%20opacity%3D%220.02%22/%3E%3Cpolygon%20points%3D%2238%2C610%20-31%2C564%209%2C550%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.13%22/%3E%3Cpolygon%20points%3D%22-31%2C564%20-98%2C516%20-24%2C492%209%2C550%22%20fill%3D%22%23fff%22%20opacity%3D%220.07%22/%3E%3Cpolygon%20points%3D%2238%2C610%209%2C550%2071%2C551%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%2238%2C610%2071%2C551%20111%2C562%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.05%22/%3E%3Cpolygon%20points%3D%22102%2C492%20154%2C446%20243%2C445%20166%2C489%22%20fill%3D%22%23fff%22%20opacity%3D%220.04%22/%3E%3Cpolygon%20points%3D%22154%2C446%20179%2C382%20332%2C418%20243%2C445%22%20fill%3D%22%23fff%22%20opacity%3D%220.03%22/%3E%3Cpolygon%20points%3D%2238%2C610%20111%2C562%20122%2C591%2038%2C610%22%20fill%3D%22%23fff%22%20opacity%3D%220.10%22/%3E%3Cpolygon%20points%3D%22111%2C562%20166%2C489%20205%2C571%20122%2C591%22%20fill%3D%22%23fff%22%20opacity%3D%220.10%22/%3E%3Cpolyline%20points%3D%22197%2C151%20247%2C172%20293%2C203%20352%2C202%20402%2C224%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%22196%2C150%20246%2C171%20292%2C202%20351%2C201%20401%2C223%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%221.0%22%20opacity%3D%220.78%22/%3E%3Cpolyline%20points%3D%22247%2C172%20217%2C232%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.18%22/%3E%3Cpolyline%20points%3D%22246%2C171%20216%2C231%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22293%2C203%20253%2C308%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%22292%2C202%20251%2C307%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.60%22/%3E%3Cpolyline%20points%3D%22197%2C151%20217%2C232%20253%2C308%20291%2C382%20275%2C474%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.40%22/%3E%3Cpolyline%20points%3D%22196%2C150%20216%2C231%20251%2C307%20290%2C381%20274%2C473%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.72%22/%3E%3Cpolyline%20points%3D%22217%2C232%20195%2C203%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%22216%2C231%20194%2C202%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22291%2C382%20219%2C305%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%22290%2C381%20218%2C304%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22197%2C151%20195%2C203%20208%2C255%20219%2C305%20228%2C357%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22196%2C150%20194%2C202%20207%2C253%20218%2C304%20227%2C356%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.76%22/%3E%3Cpolyline%20points%3D%22208%2C255%20117%2C256%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.20%22/%3E%3Cpolyline%20points%3D%22207%2C253%20116%2C255%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.37%22/%3E%3Cpolyline%20points%3D%22219%2C305%2062%2C296%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%22218%2C304%2061%2C295%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.48%22/%3E%3Cpolyline%20points%3D%22197%2C151%20149%2C197%20117%2C256%2062%2C296%2014%2C341%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.37%22/%3E%3Cpolyline%20points%3D%22196%2C150%20148%2C195%20116%2C255%2061%2C295%2013%2C340%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.67%22/%3E%3Cpolyline%20points%3D%22149%2C197%20131%2C174%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%22148%2C195%20130%2C173%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.57%22/%3E%3Cpolyline%20points%3D%22197%2C151%20131%2C174%2073%2C213%2010%2C244%20-56%2C265%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22196%2C150%20130%2C173%2072%2C212%209%2C243%20-57%2C264%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22131%2C174%20111%2C145%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22130%2C173%20110%2C144%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%2273%2C213%2025%2C145%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%2272%2C212%2024%2C144%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.41%22/%3E%3Cpolyline%20points%3D%2210%2C244%20-59%2C123%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.27%22/%3E%3Cpolyline%20points%3D%229%2C243%20-60%2C122%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.48%22/%3E%3Cpolyline%20points%3D%22197%2C151%20111%2C145%2025%2C145%20-59%2C123%20-146%2C126%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%22196%2C150%20110%2C144%2024%2C144%20-60%2C122%20-147%2C125%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.62%22/%3E%3Cpolyline%20points%3D%22111%2C145%20158%2C98%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22110%2C144%20157%2C97%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.40%22/%3E%3Cpolyline%20points%3D%2225%2C145%20117%2C47%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%2224%2C144%20116%2C46%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22-59%2C123%2059%2C11%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.25%22/%3E%3Cpolyline%20points%3D%22-60%2C122%2058%2C10%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22197%2C151%20158%2C98%20117%2C47%2059%2C11%2030%2C-51%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22196%2C150%20157%2C97%20116%2C46%2058%2C10%2029%2C-52%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.9%22%20opacity%3D%220.54%22/%3E%3Cpolyline%20points%3D%22158%2C98%20177%2C76%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.29%22/%3E%3Cpolyline%20points%3D%22157%2C97%20176%2C75%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.53%22/%3E%3Cpolyline%20points%3D%22117%2C47%20152%2C2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22116%2C46%20151%2C1%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.40%22/%3E%3Cpolyline%20points%3D%2259%2C11%20105%2C-63%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%2258%2C10%20104%2C-64%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.60%22/%3E%3Cpolyline%20points%3D%22197%2C151%20177%2C76%20152%2C2%20105%2C-63%20127%2C-152%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22196%2C150%20176%2C75%20151%2C1%20104%2C-64%20126%2C-153%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.63%22/%3E%3Cpolyline%20points%3D%22177%2C76%20218%2C99%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22176%2C75%20217%2C98%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%22152%2C2%20247%2C51%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22151%2C1%20246%2C50%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22197%2C151%20218%2C99%20247%2C51%20248%2C-9%20283%2C-55%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.29%22/%3E%3Cpolyline%20points%3D%22196%2C150%20217%2C98%20246%2C50%20247%2C-10%20282%2C-56%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.52%22/%3E%3Cpolyline%20points%3D%22218%2C99%20236%2C117%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%22217%2C98%20235%2C116%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.57%22/%3E%3Cpolyline%20points%3D%22248%2C-9%20311%2C46%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22247%2C-10%20310%2C45%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.54%22/%3E%3Cpolyline%20points%3D%22197%2C151%20236%2C117%20276%2C85%20311%2C46%20359%2C23%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22196%2C150%20235%2C116%20275%2C84%20310%2C45%20358%2C22%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22236%2C117%20263%2C149%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22235%2C116%20262%2C148%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.54%22/%3E%3Cpolyline%20points%3D%22311%2C46%20396%2C139%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22310%2C45%20395%2C138%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.58%22/%3E%3Cpolyline%20points%3D%22197%2C151%20263%2C149%20330%2C144%20396%2C139%20461%2C127%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.41%22/%3E%3Cpolyline%20points%3D%22196%2C150%20262%2C148%20328%2C143%20395%2C138%20460%2C126%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.74%22/%3E%3Cpolyline%20points%3D%22330%2C144%20293%2C203%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%22328%2C143%20292%2C202%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22396%2C139%20352%2C202%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%22395%2C138%20351%2C201%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%2239%2C611%2097%2C646%20149%2C689%20217%2C707%20258%2C769%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.26%22/%3E%3Cpolyline%20points%3D%2238%2C610%2096%2C644%20148%2C688%20216%2C706%20257%2C767%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.48%22/%3E%3Cpolyline%20points%3D%2297%2C646%2066%2C675%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%2296%2C644%2065%2C674%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.57%22/%3E%3Cpolyline%20points%3D%22149%2C689%2093%2C739%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.27%22/%3E%3Cpolyline%20points%3D%22148%2C688%2092%2C738%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.50%22/%3E%3Cpolyline%20points%3D%22217%2C707%20145%2C791%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22216%2C706%20144%2C789%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%2239%2C611%2066%2C675%2093%2C739%20145%2C791%20153%2C864%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.33%22/%3E%3Cpolyline%20points%3D%2238%2C610%2065%2C674%2092%2C738%20144%2C789%20152%2C863%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.60%22/%3E%3Cpolyline%20points%3D%2266%2C675%2035%2C665%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.20%22/%3E%3Cpolyline%20points%3D%2265%2C674%2034%2C664%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.36%22/%3E%3Cpolyline%20points%3D%2293%2C739%2010%2C715%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%2292%2C738%209%2C714%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%2239%2C611%2035%2C665%2010%2C715%2021%2C772%20-2%2C823%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2238%2C610%2034%2C664%209%2C714%2020%2C771%20-3%2C822%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%221.0%22%20opacity%3D%220.79%22/%3E%3Cpolyline%20points%3D%2235%2C665%20-28%2C655%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%2234%2C664%20-29%2C654%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.31%22/%3E%3Cpolyline%20points%3D%2221%2C772%20-162%2C744%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%2220%2C771%20-163%2C743%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2239%2C611%20-28%2C655%20-90%2C706%20-162%2C744%20-231%2C786%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.38%22/%3E%3Cpolyline%20points%3D%2238%2C610%20-29%2C654%20-91%2C705%20-163%2C743%20-232%2C785%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.70%22/%3E%3Cpolyline%20points%3D%22-28%2C655%20-42%2C629%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.28%22/%3E%3Cpolyline%20points%3D%22-29%2C654%20-43%2C627%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.51%22/%3E%3Cpolyline%20points%3D%22-90%2C706%20-127%2C627%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22-91%2C705%20-128%2C626%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.58%22/%3E%3Cpolyline%20points%3D%2239%2C611%20-42%2C629%20-127%2C627%20-207%2C654%20-289%2C667%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2238%2C610%20-43%2C627%20-128%2C626%20-208%2C653%20-290%2C665%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.77%22/%3E%3Cpolyline%20points%3D%22-42%2C629%20-29%2C565%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.25%22/%3E%3Cpolyline%20points%3D%22-43%2C627%20-31%2C564%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.46%22/%3E%3Cpolyline%20points%3D%22-127%2C627%20-97%2C517%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%22-128%2C626%20-98%2C516%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22-207%2C654%20-157%2C459%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22-208%2C653%20-158%2C458%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.39%22/%3E%3Cpolyline%20points%3D%2239%2C611%20-29%2C565%20-97%2C517%20-157%2C459%20-214%2C398%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.39%22/%3E%3Cpolyline%20points%3D%2238%2C610%20-31%2C564%20-98%2C516%20-158%2C458%20-215%2C397%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.71%22/%3E%3Cpolyline%20points%3D%22-29%2C565%2010%2C551%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.24%22/%3E%3Cpolyline%20points%3D%22-31%2C564%209%2C550%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.44%22/%3E%3Cpolyline%20points%3D%22-157%2C459%20-53%2C434%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.24%22/%3E%3Cpolyline%20points%3D%22-158%2C458%20-54%2C433%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.43%22/%3E%3Cpolyline%20points%3D%2239%2C611%2010%2C551%20-22%2C493%20-53%2C434%20-72%2C369%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.41%22/%3E%3Cpolyline%20points%3D%2238%2C610%209%2C550%20-24%2C492%20-54%2C433%20-73%2C368%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.74%22/%3E%3Cpolyline%20points%3D%2210%2C551%2072%2C553%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%229%2C550%2071%2C551%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22-22%2C493%20103%2C493%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%22-24%2C492%20102%2C492%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%22-53%2C434%20155%2C447%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.21%22/%3E%3Cpolyline%20points%3D%22-54%2C433%20154%2C446%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.38%22/%3E%3Cpolyline%20points%3D%2239%2C611%2072%2C553%20103%2C493%20155%2C447%20180%2C383%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.29%22/%3E%3Cpolyline%20points%3D%2238%2C610%2071%2C551%20102%2C492%20154%2C446%20179%2C382%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.53%22/%3E%3Cpolyline%20points%3D%2272%2C553%20112%2C563%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%2271%2C551%20111%2C562%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.35%22/%3E%3Cpolyline%20points%3D%22103%2C493%20167%2C491%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%22102%2C492%20166%2C489%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%2239%2C611%20112%2C563%20167%2C491%20244%2C446%20333%2C419%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%2238%2C610%20111%2C562%20166%2C489%20243%2C445%20332%2C418%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.8%22%20opacity%3D%220.63%22/%3E%3Cpolyline%20points%3D%22112%2C563%20123%2C592%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22111%2C562%20122%2C591%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.5%22%20opacity%3D%220.30%22/%3E%3Cpolyline%20points%3D%22167%2C491%20206%2C572%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.23%22/%3E%3Cpolyline%20points%3D%22166%2C489%20205%2C571%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.42%22/%3E%3Cpolyline%20points%3D%22244%2C446%20294%2C574%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.22%22/%3E%3Cpolyline%20points%3D%22243%2C445%20293%2C572%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.4%22%20opacity%3D%220.39%22/%3E%3Cpolyline%20points%3D%2239%2C611%20123%2C592%20206%2C572%20294%2C574%20373%2C529%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.32%22/%3E%3Cpolyline%20points%3D%2238%2C610%20122%2C591%20205%2C571%20293%2C572%20372%2C528%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%221.0%22%20opacity%3D%220.59%22/%3E%3Cpolyline%20points%3D%22123%2C592%2097%2C646%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.19%22/%3E%3Cpolyline%20points%3D%22122%2C591%2096%2C644%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.7%22%20opacity%3D%220.34%22/%3E%3Cpolyline%20points%3D%22206%2C572%20149%2C689%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%22.6%22%20opacity%3D%220.17%22/%3E%3Cpolyline%20points%3D%22205%2C571%20148%2C688%22%20fill%3D%22none%22%20stroke%3D%22%23E8CC98%22%20stroke-width%3D%220.6%22%20opacity%3D%220.31%22/%3E%3C/svg%3E");--nav-fg:#F6E2B8;--nav-hi:#FFFFFF}
+.side{background-image:linear-gradient(135deg,rgba(255,255,255,.22),transparent 28%,transparent 62%,rgba(255,255,255,.1) 72%,transparent 82%),var(--crystal);
+  background-size:cover;background-position:center;
+  backdrop-filter:blur(26px) brightness(.45) sepia(1) hue-rotate(178deg) saturate(1.9);-webkit-backdrop-filter:blur(26px) brightness(.45) sepia(1) hue-rotate(178deg) saturate(1.9);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.55),inset 1px 0 0 rgba(255,255,255,.3),inset 0 0 24px rgba(255,255,255,.08)}
+.side-brand,.side-links a,:root[data-theme="dark"] .side-brand,:root[data-theme="dark"] .side-links a{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+:root[data-theme="dark"] .side{backdrop-filter:blur(26px) saturate(160%) brightness(1.1);-webkit-backdrop-filter:blur(26px) saturate(160%) brightness(1.1)}
+:root[data-theme="dark"] .side-links a.on{background:#C9AC7A;color:#070c16;text-shadow:none}
+@media(max-width:860px){ :root[data-theme="dark"] .side{background-color:rgba(48,40,26,.93)} }
+
   </style>
 </head>
 <body>
 
 <!-- ── NAV ─────────────────────────────────────── -->
-<nav>
-  <a href="#" class="nav-brand" title="Back to top">Simran Mohapatra</a>
-  <ul class="nav-links">
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#cases">Cases</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#awards">Awards</a></li>
-    <li><a href="#certificates">Certs</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Stack</a></li>
-    <li><a href="#leadership">Leadership</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right">
+<aside class="side">
+  <div class="side-top">
+    <a href="#hero" class="side-brand"><strong>Simran Mohapatra</strong><small>Cloud Engineer</small></a>
+    <button class="side-menu" onclick="toggleMenu()" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+  <div class="side-links" role="navigation" aria-label="Sections">
+    <a href="#hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg><span>Overview</span></a>
+    <a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><span>Experience</span></a>
+    <a href="#cases"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Case Studies</span></a>
+    <a href="#education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg><span>Education</span></a>
+    <a href="#certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>Certifications</span></a>
+    <a href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14"/></svg><span>Projects</span></a>
+    <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l4 2v4l-4 2-4-2V5zM7 12l4 2v4l-4 2-4-2v-4zM17 12l4 2v4l-4 2-4-2v-4z"/></svg><span>Skills &amp; Stack</span></a>
+    <a href="#leadership"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 14c3 0 5 2 5 5"/></svg><span>Leadership</span></a>
+    <a href="#awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H3c0 4 2 5 4 5M17 6h4c0 4-2 5-4 5M12 14v4M8 21h8M9 21l1-3h4l1 3"/></svg><span>Awards</span></a>
+    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
+  </div>
+  <div class="side-foot"><div class="nav-right">
     <a href="https://www.linkedin.com/in/simranmohapatra052020" target="_blank" class="nav-icon" title="LinkedIn">
       <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
     </a>
@@ -1156,8 +1327,9 @@ nav :focus-visible{outline-color:var(--nav-hi)}
     <button class="theme-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
       <span id="themeIcon">◐</span>
     </button>
-  </div>
-</nav>
+  </div></div>
+</aside>
+<main>
 
 <!-- ── HERO ─────────────────────────────────────── -->
 <section id="hero">
@@ -1166,28 +1338,18 @@ nav :focus-visible{outline-color:var(--nav-hi)}
     <!-- Left: content -->
     <div>
       <div class="hero-eyebrow">Cloud Engineer · College Park, MD</div>
-
-      <!-- Big name like the reference image -->
-      <div class="hero-name-block">
-        <div class="hero-first">Simran</div>
-        <div class="hero-last">Mohapatra.</div>
-      </div>
-
-      <!-- "Cloud Engineer · [cycling skill]" -->
+      <h1 class="hero-name-block"><span class="hero-first">Simran</span> <span class="hero-last">Mohapatra.</span></h1>
       <div class="hero-subtitle">
         <span class="hs-fixed">Cloud Engineer</span>
         <span class="hs-dot">·</span>
         <span id="tw" class="hs-cycle"></span>
       </div>
-
-      <p class="hero-desc">
-        Graduate student at <strong>University of Maryland</strong> (MEng Cloud Engineering, Dec 2026)
-        with <strong>3 years of enterprise Azure infrastructure</strong> and managed services:
-        4 cloud environments, 150–200 Windows/Linux VMs, P1/P2 incidents, and Microsoft Tier-3 coordination.
-        <span class="hero-break"></span>
-        Hands-on across <strong>AWS, Terraform, Kubernetes, multi-cloud identity federation,
-        and AI integration</strong>.
-      </p>
+      <div class="hero-desc">
+        <p>I'm a cloud engineer finishing my <strong>MEng in Cloud Engineering</strong> at the University of Maryland (Dec 2026).</p>
+        <p>Before grad school I spent <strong>three years at DXC Technology</strong> on enterprise Azure managed services: 4 cloud environments, 150–200 Windows and Linux VMs, P1/P2 incidents and Microsoft Tier-3 coordination.</p>
+        <p>At Maryland I support AWS-based Linux labs for 90 graduate students, and build with <strong>Terraform, Kubernetes, multi-cloud identity and AI integration</strong>.</p>
+        <p>I'm looking for full-time cloud roles from <strong>February 2027</strong> and I'm open to relocation.</p>
+      </div>
       <div class="hero-ctas">
         <a href="#projects" class="btn-fill">View Projects →</a>
         <a href="Simran_Mohapatra_Cloud_Resume.pdf" download class="btn-line">Download Resume</a>
@@ -1269,7 +1431,7 @@ nav :focus-visible{outline-color:var(--nav-hi)}
           </div>
           <span class="acc-chevron"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
         </div>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <div class="exp-env">
             <span class="exp-env-lbl">Coverage:</span>
             AWS EC2 · SSH · IAM · S3 · Lambda · CloudFormation · Shell scripting · Users &amp; permissions · systemd services · Filesystems &amp; storage · Networking · Logging · Package management · Troubleshooting
@@ -1280,7 +1442,7 @@ nav :focus-visible{outline-color:var(--nav-hi)}
             <li>Explain root causes and technical concepts to students with varied experience levels.</li>
             <li>Grade assignments and maintain troubleshooting guidance and consistent evaluation standards.</li>
           </ul>
-        </div>
+        </div></div>
       </div>
     </div>
 
@@ -1297,7 +1459,7 @@ nav :focus-visible{outline-color:var(--nav-hi)}
           </div>
           <span class="acc-chevron"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
         </div>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <div class="exp-env">
             <span class="exp-env-lbl">Environment:</span>
             Azure VMs · Azure Stack · VNets · NSGs · VPN · RBAC · Azure Monitor · Log Analytics · Azure Automation · ServiceNow · CMDB · PowerShell · Windows Server · Linux · Confluence
@@ -1307,18 +1469,14 @@ nav :focus-visible{outline-color:var(--nav-hi)}
             <li>Handled <strong>P1/P2 incident response</strong> through ServiceNow ITSM, Azure Monitor, and Log Analytics: SLA-based prioritization, RCA, stakeholder updates, and Microsoft Tier-3 coordination.</li>
             <li>Helped stabilize a major outage affecting <strong>50–60 VMs and generating 200+ tickets</strong> within about 2 days through diagnostic correlation, Microsoft Tier-3 escalation, and cross-functional coordination.</li>
             <li>Automated patching for <strong>160+ Windows/Linux servers</strong> using Azure Automation and PowerShell with <strong>~98% success</strong>, including post-change health validation and rollback readiness.</li>
-            <li>Investigated VM boot failures, CPU/memory and storage-capacity issues, DNS/routing problems, and connectivity incidents using cloud telemetry, OS logs, and network diagnostics.</li>
-            <li>Troubleshot <strong>Azure RBAC</strong> permissions, resource access, NSG configurations, and network connectivity in a regulated enterprise environment.</li>
-            <li>Used <strong>ServiceNow CMDB</strong> to identify configuration items, validate infrastructure details, and correlate affected resources with incident and change records.</li>
             <li>Supported VM recovery through snapshots, managed-disk recovery, boot diagnostics, and Microsoft support; participated in restoration validation and DR readiness. <span class="badge badge-fill">DXC Q3 Winner FY24</span> <span class="badge badge-fill">DXC Recognition Grow 2024</span></li>
             <li>Coordinated Windows VM recovery during the <strong>July 2024 CrowdStrike outage</strong> using Microsoft-issued ISO recovery procedures.</li>
             <li>Authored runbooks, SOPs, RCA documentation, and escalation notes, and supported knowledge transfer to colleagues.</li>
             <li>Served as <strong>KT lead</strong> for incoming engineers, onboarding teammates on production environments, incident workflows, runbooks, and escalation procedures alongside normal operations work.</li>
             <li>Executed <strong>Azure VM compute resize changes</strong> for production Windows/Linux workloads: stop/deallocate, compatible SKU selection, restart coordination, and post-change health validation through monitoring and operational checks.</li>
-            <li>Partnered with infrastructure, networking, application, database, security, and vendor teams to turn technical issues into actionable recommendations and communicate business impact.</li>
             <li>During an Azure-to-AWS transition, triaged <strong>AWS monitoring alerts</strong> using resource context and CPU, memory, and resource-health metrics, escalating through ServiceNow.</li>
           </ul>
-        </div>
+        </div></div>
       </div>
     </div>
 
@@ -1335,12 +1493,16 @@ nav :focus-visible{outline-color:var(--nav-hi)}
           </div>
           <span class="acc-chevron"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
         </div>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <ul class="exp-bul">
             <li>Resolved <strong>150+ customer-impacting production incidents</strong> across infrastructure and cloud-hosted applications using structured ITSM workflows, log analysis, monitoring alerts, and cross-team escalation.</li>
+            <li>Investigated VM boot failures, CPU/memory and storage-capacity issues, DNS/routing problems, and connectivity incidents using cloud telemetry, OS logs, and network diagnostics.</li>
+            <li>Troubleshot <strong>Azure RBAC</strong> permissions, resource access, NSG configurations, and network connectivity in a regulated enterprise environment.</li>
+            <li>Used <strong>ServiceNow CMDB</strong> to identify configuration items, validate infrastructure details, and correlate affected resources with incident and change records.</li>
+            <li>Partnered with infrastructure, networking, application, database, security, and vendor teams to turn technical issues into actionable recommendations and communicate business impact.</li>
             <li>Supported recurring incident reduction initiatives by documenting known-error patterns, maintaining knowledge base articles, and improving handoff quality across operations teams.</li>
           </ul>
-        </div>
+        </div></div>
       </div>
     </div>
 
@@ -1477,22 +1639,10 @@ nav :focus-visible{outline-color:var(--nav-hi)}
 <!-- ── CERTIFICATES ──────────────────────────────── -->
 <section id="certificates" class="sec">
   <div class="sec-label">Certifications</div>
-  <h2 class="sec-head rev">Eight credentials, <em>three clouds.</em></h2>
+  <h2 class="sec-head rev">Cloud &amp; Infrastructure Certifications</h2>
   <p class="sec-sub rev d1">Every credential below links straight to the issuer's verification page &mdash; no screenshots, no badges I can't prove.</p>
 
-  <div class="cred-strip rev d1">
-    <div class="cred-stat"><div class="cred-stat-n">8</div><div class="cred-stat-l">Credentials held</div></div>
-    <div class="cred-stat"><div class="cred-stat-n">3</div><div class="cred-stat-l">Cloud providers</div></div>
-    <div class="cred-stat"><div class="cred-stat-n">3</div><div class="cred-stat-l">Associate level</div></div>
-    <div class="cred-stat"><div class="cred-stat-n">100%</div><div class="cred-stat-l">Independently verifiable</div></div>
-  </div>
-
-  <div class="rev d2">
-    <div class="cred-tier first">Associate level</div>
-    <div id="credA"></div>
-    <div class="cred-tier">Foundational</div>
-    <div id="credF"></div>
-  </div>
+  <div class="cred-grid rev d2" id="credGrid"></div>
 </section>
 
 <!-- ── PROJECTS ──────────────────────────────────── -->
@@ -1647,14 +1797,14 @@ nav :focus-visible{outline-color:var(--nav-hi)}
           </div>
           <span class="acc-chevron"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
         </div>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <ul class="exp-bul">
             <li>Serve as primary point of contact for a high-traffic campus conference center — managing multi-line phone systems, room reservation calendars, and visitor check-in workflows for corporate and academic conference guests.</li>
             <li>Coordinate with facilities, AV, and catering teams to ensure smooth event operations; resolve on-site issues in real time and maintain conference readiness across simultaneous bookings.</li>
             <li>Maintain accurate visitor logs, access credentials, and daily shift handover notes; uphold confidentiality standards for high-profile institutional and corporate guests.</li>
             <li>Provide information routing and wayfinding for visitors and international students unfamiliar with campus — consistently representing UMD with a professional, service-first approach.</li>
           </ul>
-        </div>
+        </div></div>
       </div>
     </div>
 
@@ -1671,14 +1821,14 @@ nav :focus-visible{outline-color:var(--nav-hi)}
           </div>
           <span class="acc-chevron"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
         </div>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <ul class="exp-bul">
             <li>Primary liaison between DXC corporate representatives and university faculty, staff, and graduating students — coordinated onboarding sessions, announcements, and formal corporate–academic communications.</li>
             <li>Represented Silicon University at multiple DXC Technology campus recruitment events; briefed <strong>100+ final-year students</strong> on the graduate hiring process, compensation structure, and onboarding timelines.</li>
             <li>Collected structured feedback from student cohorts on the placement process and channeled consolidated responses to DXC HR — contributing to pipeline adjustments in the campus hire program.</li>
             <li>Organised informal Q&amp;A panels connecting current DXC employees (alumni) with outgoing students, providing peer-level insight into day-to-day work culture and career growth paths.</li>
           </ul>
-        </div>
+        </div></div>
       </div>
     </div>
 
@@ -1695,7 +1845,7 @@ nav :focus-visible{outline-color:var(--nav-hi)}
           </div>
           <span class="acc-chevron"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
         </div>
-        <div class="acc-body">
+        <div class="acc-body"><div class="acc-inner">
           <ul class="exp-bul">
             <li>Co-organised the university's largest inclusive sports event for specially-abled children — <strong>5 partner schools and orphanages</strong>, with an official tie-up with the Odisha state government.</li>
             <li>One of three lead organisers managing scheduling, logistics, registration, fundraising, and budgets across <strong>4 consecutive annual editions</strong>.</li>
@@ -1703,7 +1853,7 @@ nav :focus-visible{outline-color:var(--nav-hi)}
             <li>Drove sponsorship outreach to local businesses and NGOs, securing funding that covered event logistics, prizes, and participant meal costs across multiple annual editions.</li>
             <li>Conducted orientation sessions for incoming club members each year, building a structured onboarding pipeline that maintained club continuity through leadership transitions.</li>
           </ul>
-        </div>
+        </div></div>
       </div>
     </div>
 
@@ -1742,51 +1892,37 @@ nav :focus-visible{outline-color:var(--nav-hi)}
           <span class="cl-val">Download PDF</span>
           <span class="cl-arr">↓</span>
         </a>
-        <a href="#cv-form" class="cl" onclick="document.getElementById('cv-role').focus();return false;">
-          <span class="cl-lbl">Tailored Resume</span>
-          <span class="cl-val">Send role details using the form →</span>
-          <span class="cl-arr"></span>
-        </a>
       </div>
     </div>
 
-    <div class="cv-block rev d1" id="cv-form">
-      <div class="cv-title">Request a Tailored Resume</div>
-      <div class="cv-sub">Drop the role details below — I'll send over a resume aligned to the job description.</div>
+    <div class="cv-block rev d1">
+      <div class="cv-title">Send a message</div>
+      <div class="cv-sub">I'll reply by email.</div>
       <form class="cv-form" action="https://formspree.io/f/xjgdlpoa" method="POST">
-        <div class="cv-2col">
-          <div class="cv-field">
-            <label class="cv-lbl" for="cv-name">Your Name</label>
-            <input class="cv-inp" id="cv-name" name="Name" type="text" placeholder="Jane Smith" required/>
-          </div>
-          <div class="cv-field">
-            <label class="cv-lbl" for="cv-co">Company</label>
-            <input class="cv-inp" id="cv-co" name="Company" type="text" placeholder="Acme Corp (optional)"/>
-          </div>
+        <div class="cv-field">
+          <label class="cv-lbl" for="cv-name">Your Name</label>
+          <input class="cv-inp" id="cv-name" name="Name" type="text" autocomplete="name" required/>
         </div>
         <div class="cv-field">
           <label class="cv-lbl" for="cv-email">Your Email</label>
-          <input class="cv-inp" id="cv-email" name="Email" type="email" placeholder="you@company.com" required/>
+          <input class="cv-inp" id="cv-email" name="Email" type="email" autocomplete="email" required/>
         </div>
         <div class="cv-field">
-          <label class="cv-lbl" for="cv-role">Role Title</label>
-          <input class="cv-inp" id="cv-role" name="Role Title" type="text" placeholder="e.g. Cloud Infrastructure Engineer" required/>
+          <label class="cv-lbl" for="cv-msg">Message</label>
+          <textarea class="cv-ta" id="cv-msg" name="Message" rows="4" required></textarea>
         </div>
-        <div class="cv-field">
-          <label class="cv-lbl" for="cv-msg">Additional Context</label>
-          <textarea class="cv-ta" id="cv-msg" name="Message" rows="3" placeholder="Anything specific about the role, team, or what you're looking for..."></textarea>
-        </div>
-        <button type="submit" class="cv-btn">Request Tailored Resume →</button>
+        <button type="submit" class="cv-btn">Send message →</button>
       </form>
     </div>
 
   </div>
 </section>
 
+</main>
+
 <!-- ── FOOTER ────────────────────────────────────── -->
 <footer>
   <div class="ft-txt">© 2026 Simran Mohapatra · Cloud Engineer · UMD MEng Dec 2026</div>
-  <a href="#hero" class="ft-top">↑ Back to top</a>
 </footer>
 
 <!-- ── PROJECT MODAL ─────────────────────────────── -->
@@ -1807,8 +1943,17 @@ nav :focus-visible{outline-color:var(--nav-hi)}
 <script>
 /* ── accordion ──────────────────────────────────── */
 function toggleAcc(header){
-  header.closest('.acc-row').classList.toggle('open');
+  const row=header.closest('.acc-row'),open=!row.classList.contains('open');
+  row.closest('section').querySelectorAll('.acc-row').forEach(r=>{
+    const on=open&&r===row;
+    r.classList.toggle('open',on);
+    r.querySelector('.acc-header').setAttribute('aria-expanded',on);
+  });
 }
+document.querySelectorAll('.acc-header').forEach(h=>{
+  h.tabIndex=0; h.setAttribute('role','button'); h.setAttribute('aria-expanded','false');
+  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleAcc(h);}});
+});
 
 /* ── theme ─────────────────────────────────────── */
 function toggleTheme(){
@@ -2137,21 +2282,42 @@ const CERTS_FOUNDATION=[
   {n:'Microsoft Certified: Azure Data Fundamentals',i:'Microsoft',c:'DP-900',col:'var(--ac1)',d:'',u:'https://learn.microsoft.com/en-us/users/simranmohapatra-8988/credentials/c229f83cee0278d4'},
   {n:'Oracle Cloud Infrastructure 2024 Certified Foundations Associate',i:'Oracle',c:'1Z0-1085-24',col:'var(--ac3)',d:'',u:'https://catalog-education.oracle.com/ords/certview/sharebadge?id=F0B59789FC763D5C510680C2E954F4A0F30738CBB16CB51DEB1F39EF3A3A2385'}
 ];
-function credRow(c){
-  return `<a class="cred-row" href="${c.u}" target="_blank" rel="noopener">
-    <span class="cred-dot" style="background:${c.col}"></span>
-    <span class="cred-main"><span class="cred-name">${c.n}</span><span class="cred-meta">${c.i}${c.d?' · '+c.d:''}</span></span>
-    <span class="cred-code">${c.c}</span>
+function credCard(c,level){
+  return `<a class="cred-card" href="${c.u}" target="_blank" rel="noopener">
+    <span class="cred-level">${level}</span>
+    <span class="cred-name">${c.n}</span>
+    <span class="cred-meta">${c.i} · ${c.c}</span>
     <span class="cred-verify">Verify ↗</span>
   </a>`;
 }
-document.getElementById('credA').innerHTML=CERTS_ASSOCIATE.map(credRow).join('');
-document.getElementById('credF').innerHTML=CERTS_FOUNDATION.map(credRow).join('');
+document.getElementById('credGrid').innerHTML=
+  CERTS_ASSOCIATE.map(c=>credCard(c,'Associate')).join('')+
+  CERTS_FOUNDATION.map(c=>credCard(c,'Foundational')).join('');
 
 function copyStack(b){
   navigator.clipboard.writeText(document.getElementById('ymlcode').innerText)
     .then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1400)});
 }
+
+/* ── one section at a time ──────────────────────── */
+const VIEWS=[...document.querySelectorAll('main>section')];
+function toggleMenu(open){
+  const on=document.querySelector('.side').classList.toggle('open',open);
+  document.querySelector('.side-menu').setAttribute('aria-expanded',on);
+}
+function route(){
+  const id=VIEWS.some(v=>v.id===location.hash.slice(1))?location.hash.slice(1):'hero';
+  VIEWS.forEach(v=>v.classList.toggle('view-on',v.id===id));
+  document.querySelectorAll('.side-links a').forEach(a=>{
+    const on=a.hash==='#'+id; a.classList.toggle('on',on);
+    on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  });
+  toggleMenu(false);
+  const top=()=>window.scrollTo({top:0,behavior:'instant'});
+  top(); requestAnimationFrame(top);
+}
+window.addEventListener('hashchange',route);
+route();
 
 /* form handled by Formspree — no JS needed */
 </script>
