@@ -936,13 +936,188 @@ footer {
 .contact-inner>*{min-width:0}
 .cl-val,.cl{overflow-wrap:anywhere}
 
+/* ── QUIET LUXURY ───────────────────────────────── */
+:root:not([data-theme="dark"]){--bg:#FBFAF8;--bg2:#F4F2EE;--surface:#FFFFFF;--border:#E8E4DD;--border2:#D3CDC3;
+  --tx:#1C1B19;--tx2:#33312D;--muted:#66625B;--dim:#77726A;--ac1:#86683A;--code-bg:#FFFFFF;
+  --f-disp:'DM Sans',system-ui,sans-serif}
+[data-palette="navy"]{--ac1:#243B5E}
+[data-palette="forest"]{--ac1:#2E4C40}
+[data-theme="dark"]{--bg:#141413;--bg2:#1c1b1a;--surface:#1a1918;--border:#2c2a27;--border2:#423f3a;
+  --tx:#F1EEE8;--tx2:#D9D5CD;--muted:#A19C93;--dim:#8a857d;--ac1:#C9AC7A;--code-bg:#1a1918}
+[data-theme="dark"][data-palette="navy"]{--ac1:#9DB4D6}
+[data-theme="dark"][data-palette="forest"]{--ac1:#9DC1AF}
+:root,[data-theme]{--ac2:var(--ac1);--ac3:var(--ac1);--ac4:var(--ac1);--pad:max(1.25rem,calc((100vw - 1000px) / 2))}
+html{font-size:15.5px}
+:focus-visible{outline:2px solid var(--ac1);outline-offset:3px}
+h1,h2,h3{font-weight:400}
+
+nav{height:56px;gap:1.5rem}
+.nav-brand{font-family:var(--f-serif);font-weight:400;font-size:1.35rem;letter-spacing:0}
+.nav-links{gap:.35rem}
+.nav-links a{font-size:.8rem;border-radius:0;padding:.3rem .5rem;border-bottom:1px solid transparent}
+.nav-links a:hover{background:none;color:var(--tx);border-bottom-color:var(--ac1)}
+.nav-icon,.theme-btn{border:none;width:30px;height:30px}
+
+#hero{padding-top:3.5rem;padding-bottom:3.25rem}
+.hero-inner{grid-template-columns:1fr 270px;gap:3.5rem}
+.hero-first,.hero-last{display:inline-block;font-family:var(--f-serif);font-weight:400;font-size:clamp(2.6rem,4.6vw,4rem);letter-spacing:-.015em;line-height:1.05}
+.hero-first{margin-right:.22em}
+.hero-last{font-style:italic;background:none;-webkit-text-fill-color:var(--ac1);color:var(--ac1)}
+.hero-eyebrow{color:var(--ac1);margin-bottom:.8rem}.hero-eyebrow::before{background:var(--ac1)}
+.hero-subtitle{font-size:.92rem;font-weight:500;margin-bottom:1.1rem}
+.hero-desc{font-size:.98rem;line-height:1.75;margin-bottom:1.6rem}
+.hero-ctas{margin-bottom:2.2rem}
+.btn-fill,.btn-line,.cv-btn{border-radius:3px;font-weight:500;font-size:.82rem;padding:.6rem 1.25rem}
+.btn-fill,.cv-btn{background:var(--ac1);color:var(--bg)}
+.hero-stats{gap:2.75rem}
+.hstat-n{font-family:var(--f-serif);font-weight:400;color:var(--tx);font-size:2rem}
+.flip-card{width:270px;height:360px}
+.flip-front,.flip-back{border-radius:6px}
+.flip-photo,.flip-back{background:#23211e}
+.flip-back{padding:2rem 1.5rem;gap:1.2rem}
+.flip-quote{font-size:1.15rem}.flip-quote .hi{color:#C9AC7A}
+
+.sec{padding-top:2.75rem;padding-bottom:2.75rem}
+.sec-label{color:var(--ac1);font-weight:600}
+.sec-head{font-size:clamp(1.6rem,2.3vw,2.05rem);letter-spacing:-.01em}
+.sec-head em{color:var(--ac1)}
+
+.proj-grid{grid-template-columns:repeat(4,1fr);gap:.75rem}
+.proj-card,.proj-card:nth-child(n){grid-column:auto;padding:1rem 1.05rem;border-radius:6px;gap:.35rem}
+.proj-card:hover{box-shadow:none;transform:none;border-color:var(--ac1)}
+.proj-card-name{font-family:var(--f-serif);font-weight:400;font-size:1.15rem;line-height:1.2}
+.proj-card-type{font-size:.74rem}
+.proj-card-tags{display:none}
+.proj-card-cta{font-weight:500;padding-top:.5rem}
+.modal-proj{border-radius:8px}
+.pm-name{font-family:var(--f-serif);font-weight:400;font-size:1.6rem}
+.pm-fig img{display:block;width:100%;border:1px solid var(--border);border-radius:4px;margin-bottom:1rem}
+.awd,.case-card,.yml-wrap,.cred-strip,.btag,.ptag,.strength-pill,.pm-link,.pm-metrics{border-radius:4px}
+.awd::before{width:2px}
+.case-head{background:var(--bg2);border-bottom-color:var(--border)}
+.awd-name,.contact-big,.cred-stat-n{font-family:var(--f-serif);font-weight:400}
+.contact-big{font-size:clamp(2rem,3.4vw,2.8rem)}.contact-big em{color:var(--ac1);font-style:italic}
+.contact-inner{gap:4rem}
+.badge-fill{background:var(--ac1);color:var(--bg)}
+
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-inner{grid-template-columns:1fr}
+}
+@media(max-width:560px){ .proj-grid{grid-template-columns:1fr} }
+
+/* preview-only colour picker */
+.pick{position:fixed;right:1rem;bottom:1rem;z-index:900;display:flex;gap:.4rem;padding:.45rem;background:var(--surface);border:1px solid var(--border2);border-radius:6px;font-size:.78rem}
+.pick button{padding:.3rem .65rem;border:1px solid var(--border);border-radius:4px}
+.pick button.on{border-color:var(--ac1);color:var(--ac1);font-weight:600}
+
+/* ── navy + champagne, Trebuchet body ───────────── */
+:root,[data-theme="light"],[data-theme]{--f-sans:'Trebuchet MS','Lucida Grande','Segoe UI',sans-serif;--f-disp:'Trebuchet MS','Lucida Grande','Segoe UI',sans-serif}
+:root:not([data-theme="dark"]){--ac1:#243B5E;--gold:#86683A;--gold-soft:#C9AC7A}
+[data-theme="dark"]{--ac1:#9DB4D6;--gold:#C9AC7A;--gold-soft:#8d7749}
+.hero-last{-webkit-text-fill-color:var(--gold);color:var(--gold)}
+.sec-head em,.contact-big em,.sec-label,.hero-eyebrow,.exp-co,.edu-school,.flip-dr{color:var(--gold)}
+.hero-eyebrow::before{background:var(--gold)}
+nav{border-bottom-color:var(--gold-soft)}
+.nav-links a:hover{border-bottom-color:var(--gold)}
+.hstat{border-top:1px solid var(--gold-soft);padding-top:.5rem}
+.proj-card{border-top:2px solid var(--gold-soft)}
+.flip-photo,.flip-back{background:#16233a}
+
+/* ── diagrams ───────────────────────────────────── */
+.modal-proj{max-width:920px;width:94vw;max-height:90vh}
+.pm-fig{position:relative;margin-bottom:1.1rem}
+.topo-hint{font-size:.76rem;color:var(--muted);margin-bottom:.4rem}
+.topo-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:8px;background-color:var(--bg);
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:44px 44px}
+.topo{display:block;width:100%;height:auto;margin:0 auto;font-family:var(--f-sans)}
+.tg{fill:var(--bg2);stroke:var(--border2);stroke-width:.8}
+.tg-l{font-size:9px;font-weight:700;letter-spacing:.1em;fill:var(--muted)}
+.tn{cursor:pointer;outline:none;transition:opacity .2s}
+.tn-box{fill:var(--surface);stroke:var(--border2)}
+.tn-bar{fill:var(--ac1)}
+.tn:nth-of-type(even) .tn-bar{fill:var(--gold)}
+.tn-cat{font-size:8.5px;letter-spacing:.1em;fill:var(--muted)}
+.tn-name{font-size:13px;font-weight:700;fill:var(--tx)}
+.tn-sub{font-size:9.5px;fill:var(--muted)}
+.tn.on .tn-box,.tn:focus-visible .tn-box{stroke:var(--ac1);stroke-width:2}
+.te{transition:opacity .2s}
+.te path{fill:none;stroke:var(--ac1);stroke-width:1.2}
+.te.dash path{stroke:var(--gold);stroke-dasharray:5 3}
+.te.dot path{stroke:var(--muted);stroke-dasharray:1.5 3}
+.te text{font-size:9px;fill:var(--muted);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.te.on path{stroke-width:2.2}
+.arr{fill:var(--muted)}
+.topo.focus .tn:not(.near),.topo.focus .te:not(.on){opacity:.25}
+.topo-tip{position:absolute;z-index:5;width:max-content;max-width:250px;padding:.6rem .75rem;font-size:.82rem;line-height:1.5;
+  background:#16233a;color:#f4f2ee;border-top:2px solid #C9AC7A;border-radius:6px;box-shadow:0 10px 28px rgba(0,0,0,.25);
+  pointer-events:none;opacity:0;visibility:hidden}
+.topo-tip.open{opacity:1;visibility:visible}
+.topo-tip strong{display:block;margin-bottom:.15rem}
+
+/* ── softer, darker paper ───────────────────────── */
+:root:not([data-theme="dark"]){--bg:#ECE7DE;--bg2:#E3DDD1;--surface:#F6F3EC;--border:#D5CDBE;--border2:#BEB5A3;
+  --muted:#56524B;--dim:#5F5A52;--gold:#725628;--code-bg:#F6F3EC}
+.nav-brand:hover{color:var(--gold)}
+.flip-hint{color:var(--dim)}
+
+/* ── roomier introduction ───────────────────────── */
+#hero{padding-top:6rem;padding-bottom:6rem}
+.hero-inner{gap:6rem}
+.hero-eyebrow{margin-bottom:1.6rem}
+.hero-name-block{margin-bottom:1.5rem}
+.hero-subtitle{margin-bottom:2.25rem}
+.hero-desc{max-width:540px;line-height:2;margin-bottom:2.75rem}
+.hero-break{display:block;height:1.25rem}
+.hero-ctas{gap:1rem;margin-bottom:4rem}
+.hstat{border-top:none;padding-top:0;gap:.5rem}
+.hero-stats{gap:3.5rem}
+@media(max-width:960px){ #hero{padding-top:3.5rem;padding-bottom:4rem} .hero-inner{gap:3rem} .hero-stats{gap:2.25rem} }
+
+/* ── inverted navigation bar ────────────────────── */
+:root{--nav-bg:#16233a;--nav-fg:#D9BD8B;--nav-hi:#F3E3C3}
+:root[data-theme="dark"]{--nav-bg:#C9AC7A;--nav-fg:#16233a;--nav-hi:#05090f}
+nav{background:var(--nav-bg);border-bottom:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav .nav-brand,nav .nav-links a,nav .nav-icon,nav .theme-btn{color:var(--nav-fg)}
+nav .nav-brand:hover,nav .nav-links a:hover,nav .nav-icon:hover,nav .theme-btn:hover{color:var(--nav-hi);background:none}
+nav .nav-links a:hover{border-bottom-color:var(--nav-hi)}
+nav :focus-visible{outline-color:var(--nav-hi)}
+
+/* ── larger photo card ──────────────────────────── */
+.hero-inner{grid-template-columns:1fr 360px}
+.flip-card{width:360px;height:490px}
+.flip-dn{font-size:1.05rem}.flip-dr{font-size:.82rem}.flip-di{font-size:.76rem}
+.flip-quote{font-size:1.4rem}
+@media(max-width:960px){ .hero-inner{grid-template-columns:1fr} .flip-card{width:100%;max-width:360px;height:470px;justify-self:center} }
+
+/* ── inverted stack.yaml ────────────────────────── */
+:root{--y-bg:#16233a;--y-bar:#101b2f;--y-line:#2c3b58;--y-t:#F3E3C3;--y-k:#D9BD8B;--y-v:#E6EBF4;--y-c:#98A5BD}
+:root[data-theme="dark"]{--y-bg:#C9AC7A;--y-bar:#BC9D69;--y-line:#A88B59;--y-t:#05090f;--y-k:#16233a;--y-v:#24314b;--y-c:#3a4256}
+.yml-wrap{background:var(--y-bg);border-color:var(--y-line)}
+.yml-bar{background:var(--y-bar);border-bottom-color:var(--y-line)}
+.yml-file,.yml-meta,.yml-copy{color:var(--y-k)}
+.yml-copy{border-color:var(--y-line)}
+.yml-copy:hover{color:var(--y-t);border-color:var(--y-t)}
+.yml-wrap .yt{color:var(--y-t)} .yml-wrap .yk{color:var(--y-k);font-weight:700} .yml-wrap .yv{color:var(--y-v)}
+.yml-wrap .yp,.yml-wrap .yc,.yml-wrap .yl::before{color:var(--y-c)}
+.yml-wrap .yl::before{opacity:.8}
+.yml-wrap .yl-i:hover{background:color-mix(in srgb,var(--y-t) 9%,transparent)}
+.yml-wrap .yl-i:hover::after{background:var(--y-k)}
+.yml-wrap::after{background:linear-gradient(to right,transparent,var(--y-bg))}
+.yml-legend i{box-shadow:0 0 0 2px var(--y-bg)}
+.yml-legend span:nth-child(1) i{background:var(--y-t)!important}
+.yml-legend span:nth-child(2) i{background:var(--y-k)!important}
+.yml-legend span:nth-child(3) i{background:var(--y-v)!important}
+
   </style>
 </head>
 <body>
 
 <!-- ── NAV ─────────────────────────────────────── -->
 <nav>
-  <div class="nav-brand">Simran Mohapatra</div>
+  <a href="#" class="nav-brand" title="Back to top">Simran Mohapatra</a>
   <ul class="nav-links">
     <li><a href="#experience">Experience</a></li>
     <li><a href="#cases">Cases</a></li>
@@ -992,6 +1167,7 @@ footer {
         Graduate student at <strong>University of Maryland</strong> (MEng Cloud Engineering, Dec 2026)
         with <strong>3 years of enterprise Azure infrastructure</strong> and managed services:
         4 cloud environments, 150–200 Windows/Linux VMs, P1/P2 incidents, and Microsoft Tier-3 coordination.
+        <span class="hero-break"></span>
         Hands-on across <strong>AWS, Terraform, Kubernetes, multi-cloud identity federation,
         and AI integration</strong>.
       </p>
@@ -1368,7 +1544,7 @@ footer {
     <div class="proj-card rev d1" onclick="openProject(5)">
       <div class="proj-card-num">06 — Graduate</div>
       <div class="proj-card-name">FileDrop — TCP File Transfer</div>
-      <div class="proj-card-type">Graduate Project · Networking · Containers</div>
+      <div class="proj-card-type">Graduate Project · Networking · Kubernetes</div>
       <div class="proj-card-tags">
         <span class="ptag">Python</span><span class="ptag">TCP/IP</span><span class="ptag">Docker Compose</span>
       </div>
@@ -1422,7 +1598,7 @@ footer {
         <button class="yml-copy" onclick="copyStack(this)">copy</button>
       </div>
     </div>
-    <div class="yml-scroll"><div class="yml-code" id="ymlcode"><div class="yl"><span class="yc"># simran mohapatra &mdash; cloud engineering stack</span></div><div class="yl"><span class="yc"># every entry below is something I have actually touched</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">production</span><span class="yp">:</span>                  <span class="yc"># 3+ yrs &middot; DXC &middot; 4 Azure subscriptions &middot; 150&ndash;200 VMs</span></div><div class="yl yl-i">  <span class="yk">azure</span><span class="yp">:          [</span><span class="yv">vm, azure-stack, vnet, nsg, vpn, rbac, managed-disks, azure-monitor, log-analytics</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">os</span><span class="yp">:             [</span><span class="yv">windows-server, linux</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">automation</span><span class="yp">:     [</span><span class="yv">powershell, azure-automation, patching, bash, python</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">operations</span><span class="yp">:     [</span><span class="yv">servicenow-itsm, cmdb, itil, runbooks, change-control</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">incident</span><span class="yp">:       [</span><span class="yv">p1-p2-triage, rca, dr-validation, microsoft-tier-3</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">projects</span><span class="yp">:</span>                    <span class="yc"># grad school &middot; hackathon &middot; personal builds</span></div><div class="yl yl-i">  <span class="yk">aws_compute</span><span class="yp">:    [</span><span class="yv">ec2, vpc, eks, ecs-fargate, lambda, alb, asg, rds, sns, sqs, s3</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">aws_security</span><span class="yp">:   [</span><span class="yv">iam, kms, waf, acm, secrets-manager, security-groups, entra-id, oidc, jwt</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">iac</span><span class="yp">:            [</span><span class="yv">terraform, cloudformation, kustomize</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ci_cd</span><span class="yp">:          [</span><span class="yv">github-actions, docker, docker-compose, ecr, trivy, gcp-compute</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">kubernetes</span><span class="yp">:     [</span><span class="yv">eks, keda, karpenter, helm, kubectl, eksctl, network-policies</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">observability</span><span class="yp">:  [</span><span class="yv">prometheus, grafana, alertmanager, cloudwatch, cloudtrail, vpc-flow-logs</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">databases</span><span class="yp">:      [</span><span class="yv">postgresql, mongodb, neo4j, sqlite, sql, rest-apis</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ai_integration</span><span class="yp">: [</span><span class="yv">claude-api, tool-use, function-calling, streaming</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">teaching</span><span class="yp">:</span>                    <span class="yc"># Aug 2026 &ndash; present &middot; UMD graduate course</span></div><div class="yl yl-i">  <span class="yk">linux_sysadmin</span><span class="yp">: [</span><span class="yv">aws-ec2, ssh, iam, cloudformation, permissions, systemd, storage</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl"><span class="yc"># principle: evidence_before_hypothesis</span></div></div></div>
+    <div class="yml-scroll"><div class="yml-code" id="ymlcode"><div class="yl"><span class="yc"># simran mohapatra &mdash; cloud engineering stack</span></div><div class="yl"><span class="yc"># every entry below is something I have actually touched</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">production</span><span class="yp">:</span>                  <span class="yc"># 3+ yrs &middot; DXC &middot; 4 Azure environments &middot; 150&ndash;200 VMs</span></div><div class="yl yl-i">  <span class="yk">azure</span><span class="yp">:          [</span><span class="yv">vm, azure-stack, vnet, nsg, vpn, rbac, managed-disks, azure-monitor, log-analytics</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">os</span><span class="yp">:             [</span><span class="yv">windows-server, linux</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">automation</span><span class="yp">:     [</span><span class="yv">powershell, azure-automation, patching, bash, python</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">operations</span><span class="yp">:     [</span><span class="yv">servicenow-itsm, cmdb, itil, runbooks, change-control</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">incident</span><span class="yp">:       [</span><span class="yv">p1-p2-triage, rca, dr-validation, microsoft-tier-3</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">projects</span><span class="yp">:</span>                    <span class="yc"># grad school &middot; hackathon &middot; personal builds</span></div><div class="yl yl-i">  <span class="yk">aws_compute</span><span class="yp">:    [</span><span class="yv">ec2, vpc, eks, ecs-fargate, lambda, alb, asg, rds, sns, sqs, s3</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">aws_security</span><span class="yp">:   [</span><span class="yv">iam, kms, waf, acm, secrets-manager, security-groups, entra-id, oidc, jwt</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">iac</span><span class="yp">:            [</span><span class="yv">terraform, cloudformation, kustomize</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ci_cd</span><span class="yp">:          [</span><span class="yv">github-actions, docker, docker-compose, ecr, trivy, gcp-compute</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">kubernetes</span><span class="yp">:     [</span><span class="yv">eks, keda, karpenter, helm, kubectl, eksctl, network-policies</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">observability</span><span class="yp">:  [</span><span class="yv">prometheus, grafana, alertmanager, cloudwatch, cloudtrail, vpc-flow-logs</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">databases</span><span class="yp">:      [</span><span class="yv">postgresql, mongodb, neo4j, sqlite, sql, rest-apis</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ai_integration</span><span class="yp">: [</span><span class="yv">claude-api, tool-use, function-calling, streaming</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">teaching</span><span class="yp">:</span>                    <span class="yc"># Aug 2026 &ndash; present &middot; UMD graduate course</span></div><div class="yl yl-i">  <span class="yk">linux_sysadmin</span><span class="yp">: [</span><span class="yv">aws-ec2, ssh, iam, cloudformation, permissions, systemd, storage</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl"><span class="yc"># principle: evidence_before_hypothesis</span></div></div></div>
   </div>
 
   <div class="yml-legend rev d3">
@@ -1603,6 +1779,7 @@ footer {
     <div class="pm-num" id="pmNum"></div>
     <div class="pm-name" id="pmName"></div>
     <div class="pm-type" id="pmType"></div>
+    <div class="pm-fig" id="pmFig"></div>
     <div class="pm-metrics" id="pmMetrics"></div>
     <div class="pm-desc" id="pmDesc"></div>
     <div class="pm-tags" id="pmTags"></div>
@@ -1738,10 +1915,10 @@ const PROJECTS=[
   },
   {
     num:'06 — Graduate',name:'FileDrop — TCP File Transfer',
-    type:'Graduate Project · Networking · Containers',
-    metrics:[{v:'TCP',l:'Custom framing'},{v:'Multi',l:'Client support'}],
-    desc:'Worked on a <strong>Python TCP client/server</strong> supporting concurrent clients, file upload, list and download, and byte-size framing. Used Docker Compose and service-name networking to run the application in containers.',
-    tags:['Python','TCP/IP','Docker Compose'],
+    type:'Graduate Project · Networking · Kubernetes',
+    metrics:[{v:'1–5',l:'Autoscaled replicas'},{v:'50%',l:'CPU target'}],
+    desc:'<strong>Python TCP file-sharing application</strong> with upload, list, download and byte-size framing. Version 3.0 runs on Kubernetes (Docker Desktop) behind a LoadBalancer Service, with a Horizontal Pod Autoscaler, Redis shared state and persistent storage, so a file uploaded once can be downloaded from any replica.',
+    tags:['Python','TCP/IP','Docker Compose','Kubernetes','HPA','Redis'],
     link:'https://github.com/simran-2005'
   },
   {
@@ -1760,13 +1937,160 @@ const PROJECTS=[
     tags:['EKS','SNS','SQS','KEDA','Helm','CloudWatch','IAM','eksctl'],
     link:'https://github.com/simran-2005'
   }
+];/* ── interactive architecture diagrams ───────────
+   node: [id, column, row, category, name, subtitle, details]
+   edge: [from, to, label, style: '' | 'dash' | 'dot']            */
+const TOPO=[
+{ /* StackForge */
+ groups:[['PRIVATE SUBNETS',['asg','rds'],1]],
+ nodes:[
+  ['u',0,1,'CLIENT','Users','Web traffic','People reaching the web application.'],
+  ['alb',1,1,'EDGE','Load Balancer','AWS ALB','Entry point that spreads requests across the web tier.'],
+  ['asg',2,1,'COMPUTE','Web tier','EC2 · Auto Scaling','EC2 instances in an Auto Scaling group.'],
+  ['rds',3,1,'DATA','Database','Amazon RDS','Relational database kept in private subnets.'],
+  ['tf',0,0,'IAC','Terraform','5 modules','Networking, security, compute, storage and monitoring modules, with conditional toggles per environment.'],
+  ['nat',2,0,'NETWORK','NAT Gateway','Outbound access','Lets private resources reach the internet without being reachable from it.'],
+  ['cw',2,2,'MONITOR','CloudWatch','Metrics · alarms','Monitoring for the stack.'],
+  ['sns',3,2,'ALERTS','SNS','Notifications','Delivers alarm notifications.']],
+ edges:[['u','alb','requests'],['alb','asg','forward'],['asg','rds','queries'],['asg','nat','outbound','dot'],['asg','cw','metrics','dot'],['cw','sns','alarms']]},
+{ /* EventFlow */
+ groups:[['EKS CLUSTER · v1.31',['web','api','ntf']],['DELIVERY',['gha','ecr']]],
+ nodes:[
+  ['u',0,1,'CLIENT','Users','Students','Discover, create, manage and RSVP to campus events.'],
+  ['alb',1,1,'EDGE','ALB Ingress','Path-based routing','Routes each path to the right service. Protected with WAF.'],
+  ['web',2,0,'SERVICE','Frontend','React','The web interface.'],
+  ['api',2,1,'SERVICE','Events API','Node.js','Handles events and RSVPs. Karpenter and HPA handle scaling.'],
+  ['ntf',2,2,'SERVICE','Notifications','Python · FastAPI','Notification service. Zero Trust network policies isolate the pods.'],
+  ['rds',3,1,'DATA','RDS PostgreSQL','Multi-AZ · KMS','Encrypted database across two availability zones.'],
+  ['prom',3,0,'MONITOR','Prometheus','Grafana dashboards','Metrics collection, dashboards and alerts.'],
+  ['gha',1,3,'CI/CD','GitHub Actions','Trivy · OIDC','Builds, scans images for CVEs and validates deployments.'],
+  ['ecr',2,3,'REGISTRY','Amazon ECR','Container images','Stores the built images.']],
+ edges:[['u','alb','HTTPS'],['alb','web',''],['alb','api',''],['alb','ntf',''],['api','rds','SQL'],['prom','web','scrape','dot'],['gha','ecr','push','dash'],['ecr','ntf','deploy','dash']]},
+{ /* TicketGuard */
+ groups:[['OBSERVABILITY · MY PART',['cw','ct','flow','sns','s3']]],
+ nodes:[
+  ['u',0,1,'CLIENT','Users','Web traffic','People using the lottery verification service.'],
+  ['alb',1,1,'EDGE','Load Balancer','AWS ALB','Entry point for both services. Access logging is enabled.'],
+  ['ecs',2,1,'COMPUTE','ECS Fargate','2 Flask services','Containerised services with no servers to manage, provisioned with Terraform.'],
+  ['rds',3,1,'DATA','Database','Amazon RDS','Application database. RDS CPU has its own alarm.'],
+  ['sm',2,0,'SECRETS','Secrets Manager','Credentials','Keeps secrets out of code and images.'],
+  ['cw',2,2.3,'LOGS','CloudWatch','9 alarms','CPU, memory, 5XX, RDS CPU and login-failure spike alarms.'],
+  ['sns',3,2.3,'ALERTS','SNS','Notifications','Receives the alarms.'],
+  ['flow',1,2.3,'NETWORK','VPC Flow Logs','Network records','Records of network traffic in the VPC.'],
+  ['ct',0,2.3,'AUDIT','CloudTrail','API activity','Audit trail of AWS API calls.'],
+  ['s3',0,3.3,'STORAGE','Amazon S3','Log archive','Holds CloudTrail and load balancer access logs.']],
+ edges:[['u','alb','HTTPS'],['alb','ecs','route'],['ecs','rds','queries'],['ecs','sm','secrets','dot'],['ecs','cw','logs','dot'],['cw','sns','alarms'],['ct','s3','archive','dash']]},
+{ /* Identity federation */
+ groups:[['AWS',['fe']],['MICROSOFT',['ent']],['GOOGLE CLOUD',['be'],1]],
+ nodes:[
+  ['u',0,0,'CLIENT','User Browser','Sign in with Microsoft','Opens the web app, signs in and views the verification result.'],
+  ['fe',1,0,'FRONTEND','EC2 web app','Flask · HTTPS','Handles the OIDC callback and receives the ID token. Uses a self-signed lab certificate.'],
+  ['ent',2,0,'IDENTITY','Entra ID','OIDC provider','App registration and tenant. Authenticates the user and issues a signed ID token.'],
+  ['be',1,1.4,'BACKEND','Compute Engine','Python token API','Checks signature (RS256), issuer, audience and expiry against Microsoft signing keys. Lab link used HTTP.']],
+ edges:[['u','fe','opens'],['fe','ent','sign in · token'],['fe','be','ID token','dash']]},
+{ /* CampusCopilot */
+ groups:[],
+ nodes:[
+  ['u',0,0,'CLIENT','Student','Open-ended question','Asks for help in plain language.'],
+  ['ui',1,0,'FRONTEND','React UI','Multi-panel','Shows the streamed response as it arrives.'],
+  ['ai',2,0,'AI','Claude API','Streaming','Decides when a tool is needed and writes the response.'],
+  ['tools',3,0,'ACTIONS','Tool schemas','5 custom tools','Turn requests into structured actions through function calling.']],
+ edges:[['u','ui','asks'],['ui','ai','prompt'],['ai','tools','tool use']]},
+{ /* FileDrop */
+ groups:[['KUBERNETES · DOCKER DESKTOP',['lb','srv','redis','hpa','pvc']]],
+ nodes:[
+  ['c',0,1,'CLIENT','TCP Clients','Upload · list · get','External users, plus an in-cluster load generator with 8 workers for the autoscaling demo.'],
+  ['lb',1,1,'SERVICE','LoadBalancer','Port 5000','Distributes TCP connections across server pods.'],
+  ['srv',2,1,'DEPLOYMENT','Server pods','Python TCP','Stateless replicas, so any pod can serve any file.'],
+  ['redis',3,1,'STATE','Redis','ClusterIP :6379','Shared file metadata and contents. Internal access only.'],
+  ['hpa',2,0,'SCALING','Autoscaler','1–5 replicas','Horizontal Pod Autoscaler with a 50% CPU target, fed by Metrics Server.'],
+  ['pvc',3,2,'STORAGE','Volume claim','1Gi persistent','Keeps Redis data.']],
+ edges:[['c','lb','TCP'],['lb','srv','balance'],['srv','redis','read/write'],['hpa','srv','scales','dash'],['redis','pvc','persists']]},
+{ /* ClinicalGraph */
+ groups:[['DOCKER COMPOSE',['app','pg','mongo','neo']]],
+ nodes:[
+  ['u',0,1,'CLIENT','CLI User','Menu-driven','Looks up patients and providers, views records and runs prescription safety checks.'],
+  ['app',1,1,'APP','Python app','Service · repository','CLI, service, repository and configuration layers.'],
+  ['pg',2,0,'RELATIONAL','PostgreSQL','Source of truth','Patients, appointments, prescriptions, labs and claims. A prescription is inserted only if the check passes.'],
+  ['mongo',2,1,'DOCUMENT','MongoDB','Clinical documents','Clinical notes, imaging metadata, care plans and surveys.'],
+  ['neo',2,2,'GRAPH','Neo4j','Knowledge graph','Checks a proposed medication against active ones. Unsafe combinations are not written.']],
+ edges:[['u','app','commands'],['app','pg','records'],['app','mongo','notes'],['app','neo','safety']]},
+{ /* FloodGate */
+ groups:[['AWS EKS',['w','keda'],1]],
+ nodes:[
+  ['p',0,1,'SOURCE','Publisher','100-message test','Synthetic load used to validate scaling.'],
+  ['sns',1,1,'TOPIC','Amazon SNS','Fan-in','Receives messages and passes them to the queue.'],
+  ['q',2,1,'QUEUE','Amazon SQS','Buffers work','Queue depth is the scaling signal.'],
+  ['w',3,1,'COMPUTE','Worker pods','1 → 10','Consume messages. Access is limited by scoped IAM inline policies.'],
+  ['keda',3,2.2,'SCALING','KEDA','Polls every 15s','ScaledObject that scales workers on queue depth. Installed with Helm on a cluster made with eksctl.'],
+  ['cw',3,0,'MONITOR','CloudWatch','Container Insights','Used to validate behaviour under load.']],
+ edges:[['p','sns','publish'],['sns','q','deliver'],['q','w','consume'],['keda','w','scales','dash'],['w','cw','metrics','dot']]}
 ];
+
+const NW=146,NH=62,CW=226,RH=104,PX=24,PY=34;
+function drawTopo(i){
+  const t=TOPO[i],fig=document.getElementById('pmFig'),at={};
+  t.nodes.forEach(n=>at[n[0]]={x:PX+n[1]*CW,y:PY+n[2]*RH,n});
+  const all=Object.values(at),W=Math.max(...all.map(a=>a.x))+NW+PX,H=Math.max(...all.map(a=>a.y))+NH+24;
+  const groups=t.groups.map(([label,ids,right])=>{
+    const xs=ids.map(k=>at[k].x),ys=ids.map(k=>at[k].y);
+    const x=Math.min(...xs)-11,y=Math.min(...ys)-24,w=Math.max(...xs)+NW+11-x,h=Math.max(...ys)+NH+11-y;
+    return `<rect class="tg" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><text class="tg-l" x="${right?x+w-10:x+10}" y="${y+15}" text-anchor="${right?'end':'start'}">${label}</text>`;
+  }).join('');
+  const edges=t.edges.map(([f,to,label,style])=>{
+    const a=at[f],b=at[to];let d,lx,ly,anchor='middle';
+    if(a.x===b.x){
+      const down=b.y>a.y,x=a.x+NW/2,y1=a.y+(down?NH:0),y2=b.y+(down?0:NH);
+      d=`M${x} ${y1}V${y2}`;lx=x+6;ly=(y1+y2)/2+3;anchor='start';
+    }else{
+      const right=b.x>a.x,x1=a.x+(right?NW:0),x2=b.x+(right?0:NW),y1=a.y+NH/2,y2=b.y+NH/2,
+            mx=right?x2-(CW-NW)/2:x2+(CW-NW)/2;
+      d=y1===y2?`M${x1} ${y1}H${x2}`:`M${x1} ${y1}H${mx}V${y2}H${x2}`;
+      lx=y1===y2?(x1+x2)/2:mx;ly=y1===y2?y1-6:y2-6;
+    }
+    return `<g class="te ${style||''}" data-f="${f}" data-t="${to}"><path d="${d}" marker-end="url(#arr)"/><text x="${lx}" y="${ly}" text-anchor="${anchor}">${label}</text></g>`;
+  }).join('');
+  const nodes=all.map(({x,y,n})=>`<g class="tn" data-id="${n[0]}" tabindex="0" role="button" aria-label="${n[4]}: ${n[6]}" transform="translate(${x} ${y})">
+    <rect class="tn-box" width="${NW}" height="${NH}" rx="6"/><rect class="tn-bar" x="7" y="9" width="3" height="${NH-18}" rx="1.5"/>
+    <text class="tn-cat" x="18" y="17">${n[3]}</text><text class="tn-name" x="18" y="35">${n[4]}</text><text class="tn-sub" x="18" y="50">${n[5]}</text></g>`).join('');
+  fig.innerHTML=`<div class="topo-hint">Hover or tap a box for details.</div>
+    <div class="topo-scroll"><svg class="topo" viewBox="0 0 ${W} ${H}" style="min-width:${Math.round(W*.85)}px;max-width:${W}px">
+    <defs><marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arr" d="M0 0L8 4L0 8z"/></marker></defs>
+    ${groups}${edges}${nodes}</svg></div><div class="topo-tip" role="status"></div>`;
+  const tip=fig.querySelector('.topo-tip'),svg=fig.querySelector('svg');
+  function show(g){
+    const id=g.dataset.id,n=at[id].n,linked=new Set([id]);
+    svg.querySelectorAll('.te').forEach(e=>{
+      const on=e.dataset.f===id||e.dataset.t===id;
+      e.classList.toggle('on',on);
+      if(on){linked.add(e.dataset.f);linked.add(e.dataset.t);}
+    });
+    svg.classList.add('focus');
+    svg.querySelectorAll('.tn').forEach(x=>{x.classList.toggle('on',x===g);x.classList.toggle('near',linked.has(x.dataset.id));});
+    tip.innerHTML=`<strong>${n[4]}</strong>${n[6]}`;
+    tip.classList.add('open');
+    const r=g.getBoundingClientRect(),f=fig.getBoundingClientRect();
+    tip.style.left=Math.max(0,Math.min(r.left-f.left+r.width/2-tip.offsetWidth/2,f.width-tip.offsetWidth))+'px';
+    const below=r.bottom-f.top+8;
+    tip.style.top=(below+tip.offsetHeight>f.height+30?r.top-f.top-tip.offsetHeight-8:below)+'px';
+  }
+  function hide(){svg.classList.remove('focus');tip.classList.remove('open');svg.querySelectorAll('.on,.near').forEach(x=>x.classList.remove('on','near'));}
+  svg.querySelectorAll('.tn').forEach(g=>{
+    g.addEventListener('pointerenter',()=>show(g));
+    g.addEventListener('pointerleave',hide);
+    g.addEventListener('focus',()=>show(g));
+    g.addEventListener('blur',hide);
+    g.addEventListener('click',()=>show(g));
+  });
+}
+
 function openProject(i){
   const p=PROJECTS[i];
   document.getElementById('pmNum').textContent=p.num;
   document.getElementById('pmName').textContent=p.name;
   document.getElementById('pmType').textContent=p.type;
   document.getElementById('pmMetrics').innerHTML=p.metrics.map(m=>`<div class="pmet"><div class="pmet-v">${m.v}</div><div class="pmet-l">${m.l}</div></div>`).join('');
+  drawTopo(i);
   document.getElementById('pmDesc').innerHTML=p.desc;
   document.getElementById('pmTags').innerHTML=p.tags.map(t=>`<span class="ptag">${t}</span>`).join('');
   document.getElementById('pmLinks').innerHTML=`<a href="${p.link}" target="_blank" class="pm-link">GitHub ↗</a>`;
