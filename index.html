@@ -1111,6 +1111,23 @@ nav :focus-visible{outline-color:var(--nav-hi)}
 .yml-legend span:nth-child(2) i{background:var(--y-k)!important}
 .yml-legend span:nth-child(3) i{background:var(--y-v)!important}
 
+/* ── inverted diagrams (same palette as stack.yaml) ── */
+.pm-fig{--d-node:#213150;--d-group:#1b2942;--d-grid:#202f4a;--d-edge:#D9BD8B;--d-tip:#F6F3EC;--d-tiptx:#16233a}
+[data-theme="dark"] .pm-fig{--d-node:#DCC597;--d-group:#C1A270;--d-grid:#C0A16F;--d-edge:#16233a;--d-tip:#16233a;--d-tiptx:#F3E3C3}
+.topo-scroll{background-color:var(--y-bg);border-color:var(--y-line);
+  background-image:linear-gradient(var(--d-grid) 1px,transparent 1px),linear-gradient(90deg,var(--d-grid) 1px,transparent 1px)}
+.tg{fill:var(--d-group);stroke:var(--y-line)}
+.tg-l,.tn-cat,.tn-sub{fill:var(--y-v)}
+.tn-box{fill:var(--d-node);stroke:var(--y-line)}
+.tn-name{fill:var(--y-t)}
+.tn .tn-bar,.tn:nth-of-type(even) .tn-bar{fill:var(--d-edge)}
+.tn.on .tn-box,.tn:focus-visible .tn-box{stroke:var(--y-t)}
+.te path,.te.dash path{stroke:var(--d-edge)}
+.te.dot path{stroke:var(--y-v)}
+.te text{fill:var(--y-v);stroke:var(--y-bg)}
+.arr{fill:var(--d-edge)}
+.topo-tip{background:var(--d-tip);color:var(--d-tiptx)}
+
   </style>
 </head>
 <body>
