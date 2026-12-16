@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Simran Mohapatra · Cloud Engineer</title>
-  <meta name="description" content="Cloud Engineer focused on Azure production operations, Terraform, cloud infrastructure reliability, incident response, and automation. MEng Cloud Engineering at University of Maryland."/>
+  <meta name="description" content="Cloud Engineer focused on cloud infrastructure, reliability, and platform engineering: Azure production operations, incident response, automation, AWS and Terraform. MEng Cloud Engineering at University of Maryland."/>
   <meta name="theme-color" content="#f8f6f1"/>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a189f820ec1452c8c636a6b0f7e5f8d"}'></script><!-- End Cloudflare Web Analytics -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -29,7 +29,7 @@
   --f-disp:   'Outfit', system-ui, sans-serif;
   --f-sans:   'DM Sans', system-ui, sans-serif;
   --f-serif:  'Instrument Serif', Georgia, serif;
-  --pad:      clamp(1.5rem, 9.375vw, 9rem);  /* ≈ 1.5 inch at 1536px */
+  --pad:      clamp(1.4rem, 6.5vw, 6rem);
   --ease:     cubic-bezier(.4,0,.2,1);
   --f-mono:   'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --code-bg:  #fbfaf7;
@@ -56,7 +56,7 @@
 html{scroll-behavior:smooth;font-size:17px}
 body{
   background:var(--bg);color:var(--tx);
-  font-family:var(--f-sans);line-height:1.65;
+  font-family:var(--f-sans);line-height:1.58;
   overflow-x:hidden;
   transition:background .35s var(--ease),color .35s var(--ease);
   -webkit-font-smoothing:antialiased;
@@ -67,38 +67,16 @@ img{max-width:100%;display:block}
 
 /* ── NAV ────────────────────────────────────────── */
 nav {
-  position:fixed;
-  top:clamp(0.6rem,1.8vw,1.15rem);
-  left:50%;transform:translateX(-50%);
-  z-index:200;
-  width:max-content;max-width:calc(100% - 1.6rem);
-  background:color-mix(in srgb, var(--surface) 55%, transparent);
-  backdrop-filter:blur(20px) saturate(180%);
-  -webkit-backdrop-filter:blur(20px) saturate(180%);
-  border:1px solid color-mix(in srgb, var(--tx) 12%, transparent);
-  border-radius:999px;
-  padding:0.4rem 0.5rem 0.4rem 1.15rem;
-  height:auto;
-  display:flex;align-items:center;gap:1.4rem;
-  box-shadow:0 10px 34px -14px rgba(0,0,0,.4),
-             inset 0 1px 0 color-mix(in srgb,#fff 35%,transparent),
-             inset 0 -1px 0 color-mix(in srgb,#000 8%,transparent);
-  transition:background .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
-}
-/* glass sheen / mirror highlight */
-nav::before {
-  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(150deg, color-mix(in srgb,#fff 22%,transparent) 0%, transparent 42%);
-  opacity:.7;
-}
-nav > * {position:relative;z-index:1}
-[data-theme="dark"] nav {
-  background:color-mix(in srgb, var(--surface) 60%, transparent);
-  box-shadow:0 10px 34px -12px rgba(0,0,0,.65),
-             inset 0 1px 0 color-mix(in srgb,#fff 12%,transparent);
-}
-[data-theme="dark"] nav::before {
-  background:linear-gradient(150deg, color-mix(in srgb,#fff 10%,transparent) 0%, transparent 45%);
+  position:sticky;top:0;z-index:200;
+  background:var(--bg);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:0 var(--pad);
+  height:62px;
+  display:flex;align-items:center;gap:2rem;
+  transition:background .35s var(--ease);
 }
 .nav-brand {
   font-family:var(--f-disp);font-weight:800;
@@ -134,9 +112,8 @@ nav > * {position:relative;z-index:1}
 
 /* ── HERO ───────────────────────────────────────── */
 #hero {
-  padding:6.5rem var(--pad) 5rem;
+  padding:5.5rem var(--pad) 5rem;
   border-bottom:1px solid var(--border);
-  scroll-margin-top:5rem;
 }
 .hero-inner {
   display:grid;
@@ -333,19 +310,18 @@ nav > * {position:relative;z-index:1}
 
 /* ── SECTION SHELL ──────────────────────────────── */
 .sec {
-  padding:4.75rem var(--pad);
+  padding:2.8rem var(--pad);
   border-bottom:1px solid var(--border);
-  scroll-margin-top:5rem;
 }
 .sec-label {
   font-family:var(--f-disp);
   font-size:0.68rem;font-weight:700;
   text-transform:uppercase;letter-spacing:0.14em;
-  color:var(--dim);margin-bottom:0.75rem;
+  color:var(--dim);margin-bottom:0.55rem;
 }
 .sec-head {
   font-family:var(--f-serif);
-  font-size:clamp(1.85rem,3vw,2.9rem);
+  font-size:clamp(1.7rem,2.5vw,2.4rem);
   font-weight:400;color:var(--tx);
   line-height:1.2;letter-spacing:-0.022em;
   margin-bottom:0.5rem;
@@ -353,15 +329,15 @@ nav > * {position:relative;z-index:1}
 .sec-head em{font-style:italic}
 .sec-sub{
   font-size:0.9rem;color:var(--muted);
-  margin-bottom:2.75rem;max-width:520px;line-height:1.8;
+  margin-bottom:1.8rem;max-width:620px;line-height:1.72;
 }
 
 /* ── EXPERIENCE ─────────────────────────────────── */
 .exp-list{display:flex;flex-direction:column}
 .exp-row {
   display:grid;
-  grid-template-columns:210px 1fr;
-  gap:2.75rem;
+  grid-template-columns:190px 1fr;
+  gap:2rem;
   padding:2.1rem 0;
   border-top:1px solid var(--border);
 }
@@ -394,8 +370,8 @@ nav > * {position:relative;z-index:1}
 .edu-list{display:flex;flex-direction:column}
 .edu-row {
   display:grid;
-  grid-template-columns:210px 1fr;
-  gap:2.75rem;
+  grid-template-columns:190px 1fr;
+  gap:2rem;
   padding:2.1rem 0;
   border-top:1px solid var(--border);
 }
@@ -468,7 +444,7 @@ nav > * {position:relative;z-index:1}
   font-weight:700;
 }
 /* ── CORE STRENGTHS ROW ─────────────────────────── */
-.strengths-row{display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:1.1rem}
+.strengths-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.9rem}
 .strength-pill{
   font-family:var(--f-disp);font-size:0.76rem;font-weight:700;
   padding:0.42rem 1.05rem;border-radius:999px;
@@ -537,8 +513,6 @@ nav > * {position:relative;z-index:1}
   display:flex;flex-direction:column;gap:0.45rem;
   transition:border-color .18s,box-shadow .18s,transform .18s;
 }
-.proj-card:nth-child(5){grid-column:3/span 2}
-.proj-card:nth-child(6){grid-column:5/span 2}
 .proj-card:hover{
   border-color:var(--ac1);
   box-shadow:0 4px 22px rgba(0,0,0,0.09);
@@ -622,7 +596,7 @@ nav > * {position:relative;z-index:1}
 .contact-big em{font-style:normal;color:var(--ac2)}
 .contact-sub {
   font-size:0.95rem;color:var(--muted);
-  line-height:1.82;margin-bottom:2.75rem;max-width:460px;
+  line-height:1.74;margin-bottom:1.9rem;max-width:520px;
 }
 .contact-sub strong{color:var(--tx2);font-weight:600}
 .clinks{display:flex;flex-direction:column}
@@ -751,7 +725,6 @@ footer {
   /* grids: 4 cols → 2 cards per row */
   .proj-grid,.certs-grid{grid-template-columns:repeat(4,1fr)}
   .proj-card,.cert-card{grid-column:span 2}
-  .proj-card:nth-child(5),.proj-card:nth-child(6){grid-column:span 2}
   /* 8 certs fills evenly at 2-per-row too */
 }
 @media(max-width:560px){
@@ -763,14 +736,13 @@ footer {
   /* grids: single column */
   .proj-grid,.certs-grid{grid-template-columns:1fr}
   .proj-card,.cert-card{grid-column:span 1}
-  .proj-card:nth-child(5),.proj-card:nth-child(6){grid-column:span 1}
 }
 
 /* ── ACCORDION (experience & leadership) ────────── */
 .acc-row {
   display:grid;
-  grid-template-columns:210px 1fr;
-  gap:2.75rem;
+  grid-template-columns:190px 1fr;
+  gap:2rem;
   border-top:1px solid var(--border);
   border-left:3px solid transparent;
   transition:border-left-color .3s var(--ease), background .3s var(--ease);
@@ -874,14 +846,7 @@ footer {
 
 /* ── STACK.YAML ─────────────────────────────────── */
 .yml-wrap{border:1px solid var(--border);border-radius:14px;overflow:hidden;
-  background:var(--code-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 28px -18px rgba(0,0,0,.22);
-  max-width:760px;margin-inline:auto;
-  /* box is themed as the inverse of the page: dark box on light page, light box on dark page */
-  --code-bg:#171717;--bg2:#1c1c1c;--border:#2c2c2c;--border2:#3c3c3c;
-  --muted:#888888;--dim:#6a6a6a;--ac1:#748ffc;--ac2:#ffa94d;--ac3:#38d9a9}
-[data-theme="dark"] .yml-wrap{
-  --code-bg:#fbfaf7;--bg2:#f0ede6;--border:#e3ded7;--border2:#c4bfb6;
-  --muted:#656565;--dim:#9a9a9a;--ac1:#3b5bdb;--ac2:#e07b39;--ac3:#099268}
+  background:var(--code-bg);box-shadow:0 1px 2px rgba(0,0,0,.03),0 8px 28px -18px rgba(0,0,0,.22)}
 .yml-bar{display:flex;align-items:center;gap:0.7rem;padding:0.65rem 1rem;
   background:var(--bg2);border-bottom:1px solid var(--border)}
 .yml-dots{display:flex;gap:0.36rem}
@@ -894,9 +859,9 @@ footer {
   cursor:pointer;transition:all .2s var(--ease)}
 .yml-copy:hover{color:var(--ac1);border-color:var(--ac1)}
 .yml-scroll{overflow-x:auto;overflow-y:hidden;max-width:100%}
-.yml-code{font-family:var(--f-mono);font-size:0.72rem;line-height:1.82;padding:1rem 0 1.2rem;
+.yml-code{font-family:var(--f-mono);font-size:0.775rem;line-height:1.72;padding:0.85rem 0 1rem;
   min-width:max-content;counter-reset:ln}
-.yl{display:block;white-space:pre;position:relative;padding:0 1.15rem 0 4.3rem;min-height:1.95em;
+.yl{display:block;white-space:pre;position:relative;padding:0 1.15rem 0 4.3rem;min-height:1.72em;
   transition:background .16s var(--ease)}
 .yl::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;top:0;width:3.15rem;
   text-align:right;color:var(--dim);opacity:.55;font-size:0.7rem;user-select:none}
@@ -907,23 +872,23 @@ footer {
 .yk{color:var(--ac1);font-weight:500}
 .yp{color:var(--muted)}
 .yv{color:var(--ac3)}
-.yml-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;margin-top:1.15rem;font-size:0.76rem;color:var(--muted)}
+.yml-legend{display:flex;flex-wrap:wrap;gap:1.4rem;margin-top:0.9rem;font-size:0.76rem;color:var(--muted)}
 .yml-legend span{display:flex;align-items:center;gap:.45rem}
 .yml-legend i{width:9px;height:9px;border-radius:2px;display:block}
 
 /* ── CREDENTIALS ────────────────────────────────── */
 .cred-strip{display:flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:12px;
-  overflow:hidden;margin-bottom:2.1rem;background:var(--surface)}
+  overflow:hidden;margin-bottom:1.5rem;background:var(--surface)}
 .cred-stat{flex:1 1 150px;padding:1rem 1.25rem;border-right:1px solid var(--border)}
 .cred-stat:last-child{border-right:none}
 .cred-stat-n{font-family:var(--f-disp);font-size:1.7rem;font-weight:800;line-height:1;color:var(--tx)}
 .cred-stat-l{font-size:0.72rem;color:var(--muted);margin-top:.3rem}
 .cred-tier{font-family:var(--f-disp);font-size:0.66rem;font-weight:700;text-transform:uppercase;
-  letter-spacing:.14em;color:var(--dim);margin:1.9rem 0 .3rem;display:flex;align-items:center;gap:.8rem}
+  letter-spacing:.14em;color:var(--dim);margin:1.35rem 0 .25rem;display:flex;align-items:center;gap:.8rem}
 .cred-tier::after{content:'';flex:1;height:1px;background:var(--border)}
 .cred-tier.first{margin-top:0}
 .cred-row{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:1rem;
-  padding:0.95rem 0.6rem 0.95rem 0.2rem;border-bottom:1px solid var(--border);
+  padding:0.72rem 0.6rem 0.72rem 0.2rem;border-bottom:1px solid var(--border);
   text-decoration:none;color:inherit;transition:all .18s var(--ease);border-radius:6px}
 .cred-row:hover{background:var(--bg2);padding-left:.75rem;padding-right:.75rem}
 .cred-dot{width:8px;height:8px;border-radius:50%}
@@ -939,7 +904,7 @@ footer {
 /* ── RECOGNITION ────────────────────────────────── */
 .awd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.1rem}
 .awd{position:relative;border:1px solid var(--border);border-radius:14px;background:var(--surface);
-  padding:1.5rem 1.4rem 1.4rem;overflow:hidden;transition:all .22s var(--ease)}
+  padding:1.25rem 1.25rem 1.2rem;overflow:hidden;transition:all .22s var(--ease)}
 .awd:hover{border-color:color-mix(in srgb,var(--tc) 45%,transparent);transform:translateY(-3px);
   box-shadow:0 12px 30px -20px rgba(0,0,0,.35)}
 .awd::before{content:'';position:absolute;inset:0 auto 0 0;width:3px;background:var(--tc)}
@@ -952,7 +917,7 @@ footer {
 .awd-name{font-family:var(--f-disp);font-size:1.06rem;font-weight:800;color:var(--tx);
   line-height:1.28;margin-bottom:.3rem}
 .awd-org{font-size:0.76rem;color:var(--dim);margin-bottom:.75rem}
-.awd-desc{font-size:0.83rem;color:var(--muted);line-height:1.7}
+.awd-desc{font-size:0.83rem;color:var(--muted);line-height:1.62}
 
 @media(min-width:720px){ .yml-meta{display:block} }
 @media(max-width:860px){
@@ -1025,14 +990,14 @@ footer {
 
       <p class="hero-desc">
         Graduate student at <strong>University of Maryland</strong> (MEng Cloud Engineering, Dec 2026)
-        with <strong>3+ years running Azure enterprise production</strong> — 4 subscriptions,
-        150–200 VMs, P1/P2 incidents, and direct Microsoft Tier-3 escalations.
-        Deep hands-on across <strong>Operations, Monitoring, Multi-module Terraform,
-        GitHub Actions CI/CD, and AI-cloud integration</strong>.
+        with <strong>3 years of enterprise Azure infrastructure</strong> and managed services:
+        4 cloud environments, 150–200 Windows/Linux VMs, P1/P2 incidents, and Microsoft Tier-3 coordination.
+        Hands-on across <strong>AWS, Terraform, Kubernetes, multi-cloud identity federation,
+        and AI integration</strong>.
       </p>
       <div class="hero-ctas">
         <a href="#projects" class="btn-fill">View Projects →</a>
-        <a href="Simran_Mohapatra_Master_CV.pdf" download class="btn-line">Download CV</a>
+        <a href="Simran_Mohapatra_Cloud_Resume.pdf" download class="btn-line">Download Resume</a>
         <a href="#contact" class="btn-line">Say Hello</a>
       </div>
       <div class="hero-stats">
@@ -1042,7 +1007,7 @@ footer {
         </div>
         <div class="hstat">
           <div class="hstat-n" id="stat2">200</div>
-          <div class="hstat-l">VMs Managed</div>
+          <div class="hstat-l">VMs Supported</div>
         </div>
         <div class="hstat">
           <div class="hstat-n" id="stat3">8</div>
@@ -1094,19 +1059,19 @@ footer {
 <section id="experience" class="sec">
   <div class="sec-label">Experience</div>
   <h2 class="sec-head rev">Enterprise cloud, <em>at real scale.</em></h2>
-  <p class="sec-sub rev d1">Three years in enterprise Azure managed services supporting insurance-sector client environments — where production stability, change control, SLA adherence, incident communication, and recovery validation were critical to daily operations — now teaching those same Linux fundamentals at the graduate level.</p>
+  <p class="sec-sub rev d1">Three years in enterprise Azure managed services in a regulated, insurance-sector environment — where production stability, change control, SLA adherence, incident communication, and recovery validation were critical to daily operations — now supporting AWS-based Linux labs at the graduate level.</p>
 
   <div class="exp-list">
 
     <div class="acc-row rev d1">
       <div class="acc-left">
-        <div class="exp-date">Fall 2026 – Present</div>
+        <div class="exp-date">Aug 2026 – Present</div>
         <div class="exp-co">University of Maryland</div>
       </div>
       <div class="acc-right">
         <div class="acc-header" onclick="toggleAcc(this)">
           <div class="acc-role-wrap">
-            <div class="exp-role">Grader Assistant — Linux System Administration</div>
+            <div class="exp-role">Graduate Grader — Linux System Administration</div>
             <div class="exp-loc">A. James Clark School of Engineering · College Park, MD</div>
           </div>
           <span class="acc-chevron"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
@@ -1114,13 +1079,13 @@ footer {
         <div class="acc-body">
           <div class="exp-env">
             <span class="exp-env-lbl">Coverage:</span>
-            Shell scripting · Users &amp; permissions · systemd services · Filesystems &amp; storage · Networking · Logging · Package management · Troubleshooting
+            AWS EC2 · SSH · IAM · S3 · Lambda · CloudFormation · Shell scripting · Users &amp; permissions · systemd services · Filesystems &amp; storage · Networking · Logging · Package management · Troubleshooting
           </div>
           <ul class="exp-bul">
-            <li>Grade labs, assignments, and exams for the graduate <strong>Linux System Administration</strong> course — evaluating shell scripting, user and permission management, service and filesystem configuration, and system troubleshooting against actual command output, not answer keys alone.</li>
-            <li>Support students directly on conceptual and hands-on doubts — working through broken configurations, failed services, and permission errors so they understand <em>why</em> something broke rather than just what to type.</li>
-            <li>Write actionable per-submission feedback and surface recurring misconceptions across the cohort, giving the instructor a read on which topics need reinforcement.</li>
-            <li>Applies the same Linux fundamentals that underpin production cloud work — process and service management, networking, logging, and least-privilege access control on Linux hosts.</li>
+            <li>Support <strong>AWS-based Linux labs for 90 graduate students</strong>, troubleshooting EC2, SSH, networking, IAM permissions, storage, services, and system configuration issues.</li>
+            <li>Support automated provisioning workflows using <strong>EC2, S3, Lambda, CloudFormation, and IAM</strong>.</li>
+            <li>Explain root causes and technical concepts to students with varied experience levels.</li>
+            <li>Grade assignments and maintain troubleshooting guidance and consistent evaluation standards.</li>
           </ul>
         </div>
       </div>
@@ -1142,19 +1107,23 @@ footer {
         <div class="acc-body">
           <div class="exp-env">
             <span class="exp-env-lbl">Environment:</span>
-            Azure VMs · VNets · NSGs · VPN · RBAC · Azure Monitor · ARM Templates · ServiceNow · PowerShell · Windows Server · Linux · Confluence
+            Azure VMs · Azure Stack · VNets · NSGs · VPN · RBAC · Azure Monitor · Log Analytics · Azure Automation · ServiceNow · CMDB · PowerShell · Windows Server · Linux · Confluence
           </div>
           <ul class="exp-bul">
-            <li>Administered <strong>4 Azure production subscriptions</strong> supporting 150–200 mixed Windows/Linux VMs across compute, networking, identity, monitoring, and backup operations for dev, staging, and production environments.</li>
-            <li>Owned <strong>P1/P2 incident response</strong> through ServiceNow — triage, root-cause analysis, stakeholder updates, escalation coordination, resolution tracking, and post-incident documentation for outages affecting <strong>150+ servers</strong>.</li>
-            <li>Diagnosed recurring bulk VM outages affecting <strong>50–60 VMs and generating 200+ tickets</strong> by correlating impacted systems to a shared Azure resource group; escalated telemetry-backed findings to <strong>Microsoft Tier-3</strong>, contributing to datacenter-side remediation and environment stabilization within 2 days.</li>
-            <li>Coordinated Windows VM recovery during the <strong>July 2024 CrowdStrike outage</strong> using Microsoft-issued ISO recovery procedures, supporting restoration of affected managed VMs while live incident bridges were still active.</li>
-            <li>Supported disaster recovery validation exercises using snapshots, backups, and restoration workflows; contributed to <strong>100% service restoration</strong> with zero client-facing downtime. <span class="badge badge-fill">DXC Q3 Winner FY24</span> <span class="badge badge-fill">DXC Recognition Grow 2024</span></li>
-            <li>Automated VM provisioning checks, patch validation, and health-check workflows with <strong>PowerShell</strong>, saving approximately <strong>5 hours/week</strong> of manual team effort.</li>
-            <li>Authored operational runbooks, SOPs, and troubleshooting documentation in <strong>Confluence</strong>; improved repeat-incident handling and reduced MTTR for recurring patterns by approximately <strong>40%</strong>.</li>
+            <li>Supported <strong>4 Azure environments and 150–200 Windows/Linux VMs</strong> across production and non-production, troubleshooting compute, storage, networking, access, availability, and performance issues.</li>
+            <li>Handled <strong>P1/P2 incident response</strong> through ServiceNow ITSM, Azure Monitor, and Log Analytics: SLA-based prioritization, RCA, stakeholder updates, and Microsoft Tier-3 coordination.</li>
+            <li>Helped stabilize a major outage affecting <strong>50–60 VMs and generating 200+ tickets</strong> within about 2 days through diagnostic correlation, Microsoft Tier-3 escalation, and cross-functional coordination.</li>
+            <li>Automated patching for <strong>160+ Windows/Linux servers</strong> using Azure Automation and PowerShell with <strong>~98% success</strong>, including post-change health validation and rollback readiness.</li>
+            <li>Investigated VM boot failures, CPU/memory and storage-capacity issues, DNS/routing problems, and connectivity incidents using cloud telemetry, OS logs, and network diagnostics.</li>
+            <li>Troubleshot <strong>Azure RBAC</strong> permissions, resource access, NSG configurations, and network connectivity in a regulated enterprise environment.</li>
+            <li>Used <strong>ServiceNow CMDB</strong> to identify configuration items, validate infrastructure details, and correlate affected resources with incident and change records.</li>
+            <li>Supported VM recovery through snapshots, managed-disk recovery, boot diagnostics, and Microsoft support; participated in restoration validation and DR readiness. <span class="badge badge-fill">DXC Q3 Winner FY24</span> <span class="badge badge-fill">DXC Recognition Grow 2024</span></li>
+            <li>Coordinated Windows VM recovery during the <strong>July 2024 CrowdStrike outage</strong> using Microsoft-issued ISO recovery procedures.</li>
+            <li>Authored runbooks, SOPs, RCA documentation, and escalation notes, and supported knowledge transfer to colleagues.</li>
             <li>Served as <strong>KT lead</strong> for incoming engineers, onboarding teammates on production environments, incident workflows, runbooks, and escalation procedures alongside normal operations work.</li>
-            <li>Executed <strong>Azure VM compute resize changes</strong> for production Windows/Linux workloads — stop/deallocate, compatible SKU selection, restart coordination, and post-change health validation through monitoring and operational checks.</li>
-            <li>Supported <strong>Azure Linux VM recovery from disk access/boot failure</strong> by collaborating with Microsoft engineers: used Serial Console and boot diagnostics, snapshotted the affected disk, provisioned a replacement managed disk from snapshot, reattached to the VM, and validated restored access.</li>
+            <li>Executed <strong>Azure VM compute resize changes</strong> for production Windows/Linux workloads: stop/deallocate, compatible SKU selection, restart coordination, and post-change health validation through monitoring and operational checks.</li>
+            <li>Partnered with infrastructure, networking, application, database, security, and vendor teams to turn technical issues into actionable recommendations and communicate business impact.</li>
+            <li>During an Azure-to-AWS transition, triaged <strong>AWS monitoring alerts</strong> using resource context and CPU, memory, and resource-health metrics, escalating through ServiceNow.</li>
           </ul>
         </div>
       </div>
@@ -1175,8 +1144,8 @@ footer {
         </div>
         <div class="acc-body">
           <ul class="exp-bul">
-            <li>Resolved <strong>150+ production incidents</strong> across infrastructure and cloud-hosted applications using structured ITSM workflows, log analysis, monitoring alerts, and cross-team escalation.</li>
-            <li>Supported recurring incident reduction initiatives by documenting known-error patterns, maintaining knowledge base articles, and improving handoff quality across operations teams. <span class="badge badge-out">↓ 20% recurring incidents</span></li>
+            <li>Resolved <strong>150+ customer-impacting production incidents</strong> across infrastructure and cloud-hosted applications using structured ITSM workflows, log analysis, monitoring alerts, and cross-team escalation.</li>
+            <li>Supported recurring incident reduction initiatives by documenting known-error patterns, maintaining knowledge base articles, and improving handoff quality across operations teams.</li>
           </ul>
         </div>
       </div>
@@ -1254,21 +1223,21 @@ footer {
       <div class="awd-tag">Individual Award</div>
       <div class="awd-name">DXC Q3 Winner &mdash; FY24</div>
       <div class="awd-org">DXC Technology</div>
-      <div class="awd-desc">Awarded for disaster recovery exercises delivered with <strong>100% service restoration and zero client-facing downtime</strong> across the managed Azure estate.</div>
+      <div class="awd-desc">Individual award for FY24, earned on the managed Azure estate.</div>
     </div>
     <div class="awd rev d2" style="--tc:var(--ac3)">
       <div class="awd-yr">2024</div>
       <div class="awd-tag">Recognition Program</div>
       <div class="awd-name">DXC Recognition &mdash; Grow 2024</div>
       <div class="awd-org">DXC Technology</div>
-      <div class="awd-desc">Recognised for sustained contribution to recovery readiness and knowledge transfer &mdash; authoring the runbooks and SOPs that cut MTTR on recurring incidents by roughly <strong>40%</strong>.</div>
+      <div class="awd-desc">Recognised for sustained contribution to recovery readiness and knowledge transfer &mdash; authoring runbooks and SOPs and supporting knowledge transfer.</div>
     </div>
     <div class="awd rev d3" style="--tc:var(--ac1)">
       <div class="awd-yr">2023</div>
       <div class="awd-tag">Career Progression</div>
       <div class="awd-name">Promoted to Cloud Support Engineer, Analyst 2</div>
       <div class="awd-org">DXC Technology</div>
-      <div class="awd-desc">Moved up from Associate Professional Software Engineer within <strong>18 months</strong>, taking end-to-end ownership of P1/P2 incident response across four production subscriptions.</div>
+      <div class="awd-desc">Moved up from Associate Professional Software Engineer within <strong>18 months</strong>, taking end-to-end ownership of P1/P2 incident response across four Azure environments.</div>
     </div>
   </div>
 </section>
@@ -1290,10 +1259,9 @@ footer {
         <div class="edu-field">A. James Clark School of Engineering · College Park, MD</div>
         <div class="edu-gpa">GPA: 3.72 / 4.00</div>
         <div class="edu-courses">
-          <strong>Completed:</strong> Cloud Computing · Virtualization &amp; Container Technologies ·
-          Linux System Administration · Networks &amp; Protocols · Python Programming ·
-          Data Storage &amp; Databases · Software Engineering<br/>
-          <strong>Fall 2026:</strong> Cloud Security · Information Security Tools · Advanced TCP/IP Networking
+          <strong>Coursework:</strong> Cloud Computing · Virtualization &amp; Containers ·
+          Linux System Administration · Networks &amp; Protocols · Python ·
+          Data Storage &amp; Databases · Cloud Security
         </div>
       </div>
     </div>
@@ -1353,19 +1321,8 @@ footer {
       <div class="proj-card-cta">View details →</div>
     </div>
 
-    <div class="proj-card rev d2" onclick="openProject(1)">
-      <div class="proj-card-num">02 — Spring 2026</div>
-      <div class="proj-card-name">TicketGuard — Multi-Service Lottery Verification</div>
-      <div class="proj-card-type">Observability Lead · ECS Fargate · Group Project</div>
-      <div class="proj-card-tags">
-        <span class="ptag">ECS Fargate</span><span class="ptag">Terraform</span><span class="ptag">CloudTrail</span>
-        <span class="ptag">VPC Flow Logs</span><span class="ptag">Secrets Manager</span><span class="ptag ptag-more">+1 more</span>
-      </div>
-      <div class="proj-card-cta">View details →</div>
-    </div>
-
-    <div class="proj-card rev d3" onclick="openProject(2)">
-      <div class="proj-card-num">03 — Fall 2025</div>
+    <div class="proj-card rev d1" onclick="openProject(1)">
+      <div class="proj-card-num">02 — Fall 2025</div>
       <div class="proj-card-name">EventFlow — Microservices Campus Events Platform</div>
       <div class="proj-card-type">Production-Grade · EKS · Group Project</div>
       <div class="proj-card-tags">
@@ -1376,18 +1333,28 @@ footer {
       <div class="proj-card-cta">View details →</div>
     </div>
 
-    <div class="proj-card rev d1" onclick="openProject(3)">
-      <div class="proj-card-num">04 — 2026</div>
-      <div class="proj-card-name">FloodGate — Message-Driven EKS Autoscaling</div>
-      <div class="proj-card-type">Event-Driven Infrastructure · AWS EKS · KEDA</div>
+    <div class="proj-card rev d2" onclick="openProject(2)">
+      <div class="proj-card-num">03 — Spring 2026</div>
+      <div class="proj-card-name">TicketGuard — Multi-Service Lottery Verification</div>
+      <div class="proj-card-type">Observability Lead · ECS Fargate · Group Project</div>
       <div class="proj-card-tags">
-        <span class="ptag">EKS</span><span class="ptag">SNS</span><span class="ptag">SQS</span>
-        <span class="ptag">KEDA</span><span class="ptag">Helm</span><span class="ptag ptag-more">+3 more</span>
+        <span class="ptag">ECS Fargate</span><span class="ptag">Terraform</span><span class="ptag">CloudTrail</span>
+        <span class="ptag">VPC Flow Logs</span><span class="ptag">Secrets Manager</span><span class="ptag ptag-more">+1 more</span>
       </div>
       <div class="proj-card-cta">View details →</div>
     </div>
 
-    <div class="proj-card rev d2" onclick="openProject(4)">
+    <div class="proj-card rev d3" onclick="openProject(3)">
+      <div class="proj-card-num">04 — Graduate</div>
+      <div class="proj-card-name">Multi-Cloud Identity Federation</div>
+      <div class="proj-card-type">Graduate Security Lab · Microsoft Entra ID</div>
+      <div class="proj-card-tags">
+        <span class="ptag">Entra ID</span><span class="ptag">OIDC</span><span class="ptag">JWT</span><span class="ptag">AWS</span><span class="ptag">GCP</span>
+      </div>
+      <div class="proj-card-cta">View details →</div>
+    </div>
+
+    <div class="proj-card rev d1" onclick="openProject(4)">
       <div class="proj-card-num">05 — 2026</div>
       <div class="proj-card-name">CampusCopilot — AI-Powered Student Assistant</div>
       <div class="proj-card-type">Hackathon · Claude API · Tool-Use / Function Calling</div>
@@ -1398,13 +1365,34 @@ footer {
       <div class="proj-card-cta">View details →</div>
     </div>
 
-    <div class="proj-card rev d3" onclick="openProject(5)">
-      <div class="proj-card-num">06 — Spring 2026</div>
+    <div class="proj-card rev d1" onclick="openProject(5)">
+      <div class="proj-card-num">06 — Graduate</div>
+      <div class="proj-card-name">FileDrop — TCP File Transfer</div>
+      <div class="proj-card-type">Graduate Project · Networking · Containers</div>
+      <div class="proj-card-tags">
+        <span class="ptag">Python</span><span class="ptag">TCP/IP</span><span class="ptag">Docker Compose</span>
+      </div>
+      <div class="proj-card-cta">View details →</div>
+    </div>
+
+    <div class="proj-card rev d2" onclick="openProject(6)">
+      <div class="proj-card-num">07 — Spring 2026</div>
       <div class="proj-card-name">ClinicalGraph — Polyglot Healthcare Database</div>
       <div class="proj-card-type">Databases · PostgreSQL · Neo4j · Group Project</div>
       <div class="proj-card-tags">
         <span class="ptag">PostgreSQL</span><span class="ptag">MongoDB</span>
         <span class="ptag">Neo4j</span><span class="ptag">Python</span><span class="ptag">Docker Compose</span>
+      </div>
+      <div class="proj-card-cta">View details →</div>
+    </div>
+
+    <div class="proj-card rev d3" onclick="openProject(7)">
+      <div class="proj-card-num">08 — 2026</div>
+      <div class="proj-card-name">FloodGate — Message-Driven EKS Autoscaling</div>
+      <div class="proj-card-type">Event-Driven Infrastructure · AWS EKS · KEDA</div>
+      <div class="proj-card-tags">
+        <span class="ptag">EKS</span><span class="ptag">SNS</span><span class="ptag">SQS</span>
+        <span class="ptag">KEDA</span><span class="ptag">Helm</span><span class="ptag ptag-more">+3 more</span>
       </div>
       <div class="proj-card-cta">View details →</div>
     </div>
@@ -1434,7 +1422,7 @@ footer {
         <button class="yml-copy" onclick="copyStack(this)">copy</button>
       </div>
     </div>
-    <div class="yml-scroll"><div class="yml-code" id="ymlcode"><div class="yl"><span class="yc"># simran mohapatra &mdash; cloud engineering stack</span></div><div class="yl"><span class="yc"># every entry below is something I have actually touched</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">production</span><span class="yp">:</span>                  <span class="yc"># 3+ yrs &middot; DXC &middot; 4 Azure subscriptions &middot; 150&ndash;200 VMs</span></div><div class="yl yl-i">  <span class="yk">azure</span><span class="yp">:          [</span><span class="yv">vm, vnet, nsg, vpn-gateway, rbac, azure-monitor, arm-templates</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">os</span><span class="yp">:             [</span><span class="yv">windows-server, linux</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">automation</span><span class="yp">:     [</span><span class="yv">powershell, bash, python</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">operations</span><span class="yp">:     [</span><span class="yv">servicenow-itsm, confluence, runbooks, change-control</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">incident</span><span class="yp">:       [</span><span class="yv">p1-p2-ownership, rca, dr-validation, microsoft-tier-3</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">projects</span><span class="yp">:</span>                    <span class="yc"># grad school &middot; hackathon &middot; personal builds</span></div><div class="yl yl-i">  <span class="yk">aws_compute</span><span class="yp">:    [</span><span class="yv">ec2, eks, ecs-fargate, lambda, alb, asg, efs, s3</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">aws_security</span><span class="yp">:   [</span><span class="yv">iam, kms, waf, acm, secrets-manager, security-groups</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">iac</span><span class="yp">:            [</span><span class="yv">terraform, cloudformation, kustomize</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ci_cd</span><span class="yp">:          [</span><span class="yv">github-actions, docker, ecr, trivy</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">kubernetes</span><span class="yp">:     [</span><span class="yv">eks, keda, karpenter, helm, kubectl, eksctl, network-policies</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">observability</span><span class="yp">:  [</span><span class="yv">prometheus, grafana, alertmanager, cloudwatch, cloudtrail</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">databases</span><span class="yp">:      [</span><span class="yv">postgresql, mongodb, neo4j, sqlite</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ai_integration</span><span class="yp">: [</span><span class="yv">claude-api, tool-use, function-calling, streaming</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">teaching</span><span class="yp">:</span>                    <span class="yc"># Fall 2026 &middot; UMD graduate course</span></div><div class="yl yl-i">  <span class="yk">linux_sysadmin</span><span class="yp">: [</span><span class="yv">shell-scripting, permissions, systemd, filesystems, logging</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl"><span class="yc"># principle: evidence_before_hypothesis</span></div></div></div>
+    <div class="yml-scroll"><div class="yml-code" id="ymlcode"><div class="yl"><span class="yc"># simran mohapatra &mdash; cloud engineering stack</span></div><div class="yl"><span class="yc"># every entry below is something I have actually touched</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">production</span><span class="yp">:</span>                  <span class="yc"># 3+ yrs &middot; DXC &middot; 4 Azure subscriptions &middot; 150&ndash;200 VMs</span></div><div class="yl yl-i">  <span class="yk">azure</span><span class="yp">:          [</span><span class="yv">vm, azure-stack, vnet, nsg, vpn, rbac, managed-disks, azure-monitor, log-analytics</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">os</span><span class="yp">:             [</span><span class="yv">windows-server, linux</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">automation</span><span class="yp">:     [</span><span class="yv">powershell, azure-automation, patching, bash, python</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">operations</span><span class="yp">:     [</span><span class="yv">servicenow-itsm, cmdb, itil, runbooks, change-control</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">incident</span><span class="yp">:       [</span><span class="yv">p1-p2-triage, rca, dr-validation, microsoft-tier-3</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">projects</span><span class="yp">:</span>                    <span class="yc"># grad school &middot; hackathon &middot; personal builds</span></div><div class="yl yl-i">  <span class="yk">aws_compute</span><span class="yp">:    [</span><span class="yv">ec2, vpc, eks, ecs-fargate, lambda, alb, asg, rds, sns, sqs, s3</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">aws_security</span><span class="yp">:   [</span><span class="yv">iam, kms, waf, acm, secrets-manager, security-groups, entra-id, oidc, jwt</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">iac</span><span class="yp">:            [</span><span class="yv">terraform, cloudformation, kustomize</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ci_cd</span><span class="yp">:          [</span><span class="yv">github-actions, docker, docker-compose, ecr, trivy, gcp-compute</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">kubernetes</span><span class="yp">:     [</span><span class="yv">eks, keda, karpenter, helm, kubectl, eksctl, network-policies</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">observability</span><span class="yp">:  [</span><span class="yv">prometheus, grafana, alertmanager, cloudwatch, cloudtrail, vpc-flow-logs</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">databases</span><span class="yp">:      [</span><span class="yv">postgresql, mongodb, neo4j, sqlite, sql, rest-apis</span><span class="yp">]</span></div><div class="yl yl-i">  <span class="yk">ai_integration</span><span class="yp">: [</span><span class="yv">claude-api, tool-use, function-calling, streaming</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl yl-i"><span class="yt">teaching</span><span class="yp">:</span>                    <span class="yc"># Aug 2026 &ndash; present &middot; UMD graduate course</span></div><div class="yl yl-i">  <span class="yk">linux_sysadmin</span><span class="yp">: [</span><span class="yv">aws-ec2, ssh, iam, cloudformation, permissions, systemd, storage</span><span class="yp">]</span></div><div class="yl"> </div><div class="yl"><span class="yc"># principle: evidence_before_hypothesis</span></div></div></div>
   </div>
 
   <div class="yml-legend rev d3">
@@ -1455,7 +1443,7 @@ footer {
 
     <div class="acc-row rev d1">
       <div class="acc-left">
-        <div class="exp-date">May – Aug 2026</div>
+        <div class="exp-date">May 2026 – Present</div>
         <div class="exp-co">University of Maryland, College Park</div>
       </div>
       <div class="acc-right">
@@ -1537,7 +1525,7 @@ footer {
       <div class="sec-label">Contact</div>
       <h2 class="contact-big rev">Let's build <em>reliable</em><br/>cloud systems. →</h2>
       <p class="contact-sub rev d1">
-        Actively seeking <strong>full-time cloud engineering roles</strong> starting <strong>December 2026 or January 2027</strong>.
+        Actively seeking <strong>full-time cloud engineering roles</strong> starting <strong>February 2027</strong>, open to relocation.
         If you're building for scale, I'd love to hear about it.
       </p>
       <div class="clinks rev d2">
@@ -1556,8 +1544,8 @@ footer {
           <span class="cl-val">github.com/simran-2005</span>
           <span class="cl-arr">↗</span>
         </a>
-        <a href="Simran_Mohapatra_Master_CV.pdf" download class="cl">
-          <span class="cl-lbl">Master CV</span>
+        <a href="Simran_Mohapatra_Cloud_Resume.pdf" download class="cl">
+          <span class="cl-lbl">Resume</span>
           <span class="cl-val">Download PDF</span>
           <span class="cl-arr">↓</span>
         </a>
@@ -1649,6 +1637,8 @@ const skills=[
   'CI/CD Pipelines',
   'Terraform Multi-Module',
   'AWS & Azure',
+  'Reliability & Incident Response',
+  'Multi-Cloud Identity',
   'Event-Driven Systems',
   'Observability Stacks',
   'MEng · UMD Dec 2026'
@@ -1710,32 +1700,32 @@ const PROJECTS=[
     num:'01 — 2025',name:'StackForge — 3-Tier AWS Infrastructure',
     type:'Infrastructure as Code · Terraform',
     metrics:[{v:'5',l:'TF modules'},{v:'ALB→ASG→RDS',l:'3-tier arch'}],
-    desc:'Modular Terraform project (networking, security, compute, storage, monitoring) deploying <strong>ALB → ASG web tier → RDS in private subnets</strong> with NAT Gateway. Conditional count pattern for environment-specific resource toggling.',
-    tags:['Terraform','EC2','RDS','ALB','ASG','CloudWatch','VPC'],
+    desc:'Modular Terraform project (networking, security, compute, storage, monitoring) with CloudWatch and SNS, deploying <strong>ALB → ASG web tier → RDS in private subnets</strong> with NAT Gateway. Conditional count pattern for environment-specific resource toggling.',
+    tags:['Terraform','EC2','RDS','ALB','ASG','CloudWatch','SNS','VPC'],
     link:'https://github.com/simran-2005'
   },
   {
-    num:'02 — Spring 2026',name:'TicketGuard — Multi-Service Lottery Verification',
-    type:'Observability Lead · ECS Fargate · Group Project',
-    metrics:[{v:'9',l:'CW alarms'},{v:'8',l:'TF modules'},{v:'Full',l:'Audit trail'}],
-    desc:'<strong>Logging, Monitoring &amp; Documentation Lead</strong> for 2-service ECS Fargate platform. CloudWatch Logs, VPC Flow Logs, CloudTrail + S3. 9 CloudWatch alarms (CPU, memory, 5XX, RDS CPU, login-failure spike) wired to SNS. Authored runbook + architecture diagram.',
-    tags:['ECS Fargate','Terraform','CloudTrail','VPC Flow Logs','Secrets Manager','Flask'],
-    link:'https://github.com/simran-2005'
-  },
-  {
-    num:'03 — Fall 2025',name:'EventFlow — Microservices Campus Events Platform',
+    num:'02 — Fall 2025',name:'EventFlow — Microservices Campus Events Platform',
     type:'Production-Grade · EKS · Group Project',
     metrics:[{v:'3',l:'Microservices'},{v:'Multi-AZ',l:'RDS + VPC'},{v:'Zero Trust',l:'Pod isolation'}],
-    desc:'3-microservice platform on <strong>EKS v1.31 + Karpenter autoscaling</strong>, Multi-AZ VPC, ALB path-based ingress, Multi-AZ RDS PostgreSQL with KMS encryption. GitHub Actions CI/CD with Trivy CVE scanning. Prometheus + Grafana observability with Zero Trust Kubernetes Network Policies.',
+    desc:'Campus event platform for discovery, creation, management and RSVPs (React frontend, Node.js events API, Python/FastAPI notifications). 3-service deployment on <strong>EKS v1.31 + Karpenter autoscaling</strong>, Multi-AZ VPC, ALB path-based ingress, Multi-AZ RDS PostgreSQL with KMS encryption. GitHub Actions CI/CD with OIDC, Trivy CVE scanning and deployment validation. Prometheus + Grafana observability with Zero Trust Kubernetes Network Policies.',
     tags:['EKS','Terraform','Karpenter','RDS Multi-AZ','GitHub Actions','Prometheus','Grafana','KMS','WAF'],
     link:'https://github.com/simran-2005'
   },
   {
-    num:'04 — 2026',name:'FloodGate — Message-Driven EKS Autoscaling',
-    type:'Event-Driven Infrastructure · AWS EKS · KEDA',
-    metrics:[{v:'1→10',l:'Pod scale'},{v:'15s',l:'Poll interval'},{v:'100',l:'Msg load test'}],
-    desc:'Event-driven pipeline (<strong>SNS → SQS → EKS workers</strong>). KEDA ScaledObject auto-scales pods 1→10 on queue depth. Provisioned via eksctl, deployed KEDA via Helm, scoped IAM inline policies. Validated under 100-message synthetic load via <strong>CloudWatch Container Insights</strong>.',
-    tags:['EKS','SNS','SQS','KEDA','Helm','CloudWatch','IAM','eksctl'],
+    num:'03 — Spring 2026',name:'TicketGuard — Multi-Service Lottery Verification',
+    type:'Observability Lead · ECS Fargate · Group Project',
+    metrics:[{v:'9',l:'CW alarms'},{v:'8',l:'TF modules'},{v:'Full',l:'Audit trail'}],
+    desc:'<strong>Logging, Monitoring &amp; Documentation Lead</strong> for 2-service ECS Fargate platform. CloudWatch Logs, VPC Flow Logs, CloudTrail + S3, ALB access logs, dashboards and metric filters. 9 CloudWatch alarms (CPU, memory, 5XX, RDS CPU, login-failure spike) wired to SNS. Authored runbook + architecture diagram.',
+    tags:['ECS Fargate','Terraform','CloudTrail','VPC Flow Logs','Secrets Manager','Flask'],
+    link:'https://github.com/simran-2005'
+  },
+  {
+    num:'04 — Graduate',name:'Multi-Cloud Identity Federation',
+    type:'Graduate Security Lab · Microsoft Entra ID · AWS + GCP',
+    metrics:[{v:'2',l:'Clouds federated'},{v:'OIDC',l:'SSO + JWT'}],
+    desc:'Microsoft Entra ID as the <strong>central identity provider</strong> for an AWS EC2 frontend and GCP Compute Engine backend: single-tenant app registration, client secrets, redirect URIs, OIDC, SSO and JWT validation. Automated Linux VM provisioning with supplied Bash startup scripts, tested the federation flow and evaluated certificate and credential-management risks.',
+    tags:['Entra ID','OIDC','JWT','AWS EC2','GCP Compute Engine','Bash'],
     link:'https://github.com/simran-2005'
   },
   {
@@ -1747,11 +1737,27 @@ const PROJECTS=[
     link:'https://github.com/simran-2005'
   },
   {
-    num:'06 — Spring 2026',name:'ClinicalGraph — Polyglot Healthcare Database',
+    num:'06 — Graduate',name:'FileDrop — TCP File Transfer',
+    type:'Graduate Project · Networking · Containers',
+    metrics:[{v:'TCP',l:'Custom framing'},{v:'Multi',l:'Client support'}],
+    desc:'Worked on a <strong>Python TCP client/server</strong> supporting concurrent clients, file upload, list and download, and byte-size framing. Used Docker Compose and service-name networking to run the application in containers.',
+    tags:['Python','TCP/IP','Docker Compose'],
+    link:'https://github.com/simran-2005'
+  },
+  {
+    num:'07 — Spring 2026',name:'ClinicalGraph — Polyglot Healthcare Database',
     type:'Databases · PostgreSQL · Neo4j · Group Project',
     metrics:[{v:'3',l:'DB engines'},{v:'Safety gate',l:'Drug interaction'}],
     desc:'PostgreSQL schema for healthcare transactions + Neo4j Cypher for a medical knowledge graph with drug-interaction checking. <strong>Neo4j graph traversal gates PostgreSQL writes</strong> as a live prescription safety check.',
     tags:['PostgreSQL','MongoDB','Neo4j','Python','Docker Compose'],
+    link:'https://github.com/simran-2005'
+  },
+  {
+    num:'08 — 2026',name:'FloodGate — Message-Driven EKS Autoscaling',
+    type:'Event-Driven Infrastructure · AWS EKS · KEDA',
+    metrics:[{v:'1→10',l:'Pod scale'},{v:'15s',l:'Poll interval'},{v:'100',l:'Msg load test'}],
+    desc:'Event-driven pipeline (<strong>SNS → SQS → EKS workers</strong>). KEDA ScaledObject auto-scales pods 1→10 on queue depth. Provisioned via eksctl, deployed KEDA via Helm, scoped IAM inline policies. Validated under 100-message synthetic load via <strong>CloudWatch Container Insights</strong>.',
+    tags:['EKS','SNS','SQS','KEDA','Helm','CloudWatch','IAM','eksctl'],
     link:'https://github.com/simran-2005'
   }
 ];
