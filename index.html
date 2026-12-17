@@ -7,6 +7,7 @@
   <meta name="description" content="Cloud Engineer focused on cloud infrastructure, reliability, and platform engineering: Azure production operations, incident response, automation, AWS and Terraform. MEng Cloud Engineering at University of Maryland."/>
   <meta name="theme-color" content="#f8f6f1"/>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a189f820ec1452c8c636a6b0f7e5f8d"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- GoatCounter: visits and click events --><script data-goatcounter="https://simranm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
@@ -2240,6 +2241,7 @@ function openProject(i){
   document.getElementById('pmType').textContent=p.type;
   document.getElementById('pmMetrics').innerHTML=p.metrics.map(m=>`<div class="pmet"><div class="pmet-v">${m.v}</div><div class="pmet-l">${m.l}</div></div>`).join('');
   drawTopo(i);
+  track('project-view-'+slug(p.name));
   document.getElementById('pmDesc').innerHTML=p.desc;
   document.getElementById('pmTags').innerHTML=p.tags.map(t=>`<span class="ptag">${t}</span>`).join('');
   document.getElementById('pmLinks').innerHTML=`<a href="${p.link}" target="_blank" class="pm-link">GitHub ↗</a>`;
@@ -2307,6 +2309,28 @@ window.addEventListener('hashchange',route);
 route();
 
 /* form handled by Formspree — no JS needed */
+
+/* ── click events (GoatCounter) ─────────────────── */
+const slug=t=>t.split(' — ')[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'-');
+function track(name){
+  if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true});
+}
+function trackClick(e){
+  if(e.type==='auxclick'&&e.button!==1)return;
+  const a=e.target.closest('a');
+  if(!a)return;
+  const href=a.getAttribute('href')||'',where=a.closest('.side')?'sidebar':'contact';
+  if(a.matches('.cred-card'))track('cert-verify-'+slug(a.querySelector('.cred-name').textContent));
+  else if(a.matches('.pm-link'))track('github-project-'+slug(document.getElementById('pmName').textContent));
+  else if(a.hasAttribute('download'))track('resume-download-'+(a.closest('.hero-ctas')?'overview':'contact'));
+  else if(a.matches('.hero-ctas a[href="#contact"]'))track('contact-say-hello');
+  else if(href.startsWith('mailto:'))track('contact-email');
+  else if(href.includes('linkedin.com'))track('linkedin-'+where);
+  else if(href.includes('github.com'))track('github-'+where);
+}
+document.addEventListener('click',trackClick,true);
+document.addEventListener('auxclick',trackClick,true);
+document.querySelector('.cv-form').addEventListener('submit',()=>track('contact-message-send'));
 </script>
 </body>
 </html>
