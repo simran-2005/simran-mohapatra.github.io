@@ -11,7 +11,7 @@ The architecture is a simplified reconstruction. Resource names are fictional, t
 The site is plain HTML, CSS, JavaScript and SVG. It has no build step and no dependencies.
 
 ```bash
-cd artifact-archives
+cd case-studies/replay
 python -m http.server 8080
 # open http://localhost:8080
 ```
@@ -22,7 +22,7 @@ You can also open `index.html` directly in a browser. Case data is loaded as a s
 
 | Path | What it is |
 |---|---|
-| `cases/azure-unhealthy-node.js` | **All case content**: map layout, chapters, events, evidence text, “What I’d change” |
+| `cases/*.js` | **All case content**, one file per case: map layout, chapters, events, evidence text, “What I’d change” |
 | `assets/js/engine.js` | Replay engine (state, stepping, motion, evidence panel). Contains no incident-specific content |
 | `assets/js/icons.js` | Original isometric SVG icons |
 | `assets/css/styles.css` | Visual identity and responsive layout |
@@ -39,7 +39,7 @@ You can also open `index.html` directly in a browser. Case data is loaded as a s
 
 1. Copy `cases/azure-unhealthy-node.js` to `cases/crowdstrike-<name>.js` and change `id`, the map and the events.
 2. Add `<script src="cases/crowdstrike-<name>.js" defer></script>` to `index.html` after the existing case script.
-3. Open `index.html?case=<id>`. Without `?case=`, the first registered case loads.
+3. Link to it as `case-studies/replay/?case=<id>`. Without `?case=`, the first registered case loads.
 
 ## Deploying (later)
 
