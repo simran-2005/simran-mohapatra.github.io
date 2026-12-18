@@ -1577,6 +1577,10 @@ body{background-image:none}
           <div class="case-lbl">Result</div>
           <div class="case-txt">Restored affected managed Windows VM services during the active incident window.</div>
         </div>
+        <div class="case-cta">
+          <a class="case-link" href="case-studies/replay/?case=crowdstrike-bsod">Replay this incident ↗</a>
+          <span class="case-cta-note">Interactive walkthrough on an architecture map</span>
+        </div>
       </div>
     </div>
 
@@ -2338,6 +2342,7 @@ function trackClick(e){
   if(!a)return;
   const href=a.getAttribute('href')||'',where=a.closest('.side')?'sidebar':'contact';
   if(a.matches('.cred-card'))track('cert-verify-'+slug(a.querySelector('.cred-name').textContent));
+  else if(a.matches('.case-link'))track('case-replay-'+(href.split('case=')[1]||'unknown'));
   else if(a.matches('.pm-link'))track('github-project-'+slug(document.getElementById('pmName').textContent));
   else if(a.matches('.case-link'))track('case-replay-'+slug(a.closest('.case-card').querySelector('.case-title').textContent));
   else if(a.hasAttribute('download'))track('resume-download-'+(a.closest('.hero-ctas')?'overview':'contact'));
