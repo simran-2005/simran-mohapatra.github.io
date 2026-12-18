@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artifact Archives · 200 Tickets, One Unhealthy Node</title>
+  <meta name="claude:search" content="An interactive incident replay of an Azure production outage in which dozens of VMs crashed and generated over 200 tickets. Visitors step through five chapters on an isometric architecture map where markers move along connections, an evidence panel explains each step, and an event log has playback controls. Warm ivory and burgundy editorial design, similar to a postmortem or root-cause walkthrough.">
+  <meta name="description" content="Replay a real Azure production incident through an interactive architecture diagram: 200+ tickets, one unhealthy cluster node, and a top-of-rack switch.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#replay">Skip to the replay</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <a class="wordmark" href="./" aria-label="Artifact Archives home">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 10v12L16 29 4 22V10z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10l12 7 12-7M16 17v12" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Artifact Archives</span>
+      </a>
+      <span class="tagline">Real cloud incidents</span>
+    </div>
+    <div class="case-head">
+      <p class="case-kicker" id="case-kicker">Case 01 · Azure</p>
+      <h1 id="case-title">Loading case…</h1>
+      <p class="case-summary" id="case-summary"></p>
+    </div>
+    <div class="head-tools">
+      <a class="back" href="../../#cases">← Back to case studies</a>
+    </div>
+  </header>
+
+  <main class="app" id="replay">
+    <nav class="chapters panel" id="chapters" aria-label="Incident chapters">
+      <h2 class="panel-title">Events</h2>
+      <ol id="chapter-list"></ol>
+      <details class="meta-wrap"><summary>Case facts</summary><dl class="meta" id="case-meta"></dl></details>
+    </nav>
+
+    <section class="stage" aria-label="Architecture replay">
+      <div class="map-card panel">
+        <div class="map-head">
+          <span class="badge-recon">Simplified reconstruction</span>
+          <span class="swipe-hint" aria-hidden="true">Swipe to pan the map ↔</span>
+          <div class="legend" aria-label="Status legend">
+            <span class="lg lg-ok"><i aria-hidden="true">✓</i>healthy</span>
+            <span class="lg lg-warn"><i aria-hidden="true">!</i>degraded</span>
+            <span class="lg lg-down"><i aria-hidden="true">×</i>down</span>
+            <span class="lg lg-move"><i aria-hidden="true">→</i>flow</span>
+          </div>
+        </div>
+        <div class="map-scroll" id="map-scroll">
+          <svg id="map" role="group" aria-label="Architecture map" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="map-foot">
+          <p class="caption" id="caption" aria-live="polite"></p>
+          <div class="controls" id="controls" role="toolbar" aria-label="Playback controls">
+            <span class="position" id="position">Event 0 / 0</span>
+            <button id="btn-prev" aria-label="Previous event"><span class="ic" aria-hidden="true">⏮</span><span class="lbl">Previous</span></button>
+            <button id="btn-next" aria-label="Next event"><span class="ic" aria-hidden="true">⏭</span><span class="lbl">Next</span></button>
+            <button id="btn-replay" aria-label="Replay event"><span class="ic" aria-hidden="true">↺</span><span class="lbl">Replay</span></button>
+            <button id="btn-reset" aria-label="Reset"><span class="ic" aria-hidden="true">⟲</span><span class="lbl">Reset</span></button>
+            </div>
+        </div>
+        <div class="ev-records" id="records"></div>
+      </div>
+    </section>
+
+    <aside class="evidence panel" aria-label="Evidence" id="evidence">
+      <h2 class="panel-title">Evidence</h2>
+      <div id="evidence-body" aria-live="polite"></div>
+    </aside>
+  </main>
+
+  <section class="retro" id="retro" aria-labelledby="retro-title"></section>
+
+  <footer class="site-footer">
+    <p id="disclaimer"></p>
+    <p>Artifact Archives · built by Simran Mohapatra · <a href="https://simranm.dev">simranm.dev</a></p>
+  </footer>
+
+  <!-- engine first (defines the registry), then case files, in order -->
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/engine.js" defer></script>
+  <script src="cases/azure-unhealthy-node.js" defer></script>
+</body>
+</html>

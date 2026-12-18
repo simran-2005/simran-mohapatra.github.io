@@ -834,6 +834,19 @@ footer {
 }
 .case-txt{font-size:0.82rem;color:var(--muted);line-height:1.68}
 .case-txt strong{color:var(--tx2);font-weight:600}
+.case-cta{display:flex;align-items:center;gap:0.8rem;flex-wrap:wrap;
+  margin-top:0.35rem;padding-top:0.95rem;border-top:1px solid var(--border)}
+.case-link{
+  font-family:var(--f-disp);font-size:0.78rem;font-weight:700;
+  color:var(--tc,var(--ac1));padding:0.42rem 0.9rem;border-radius:6px;
+  border:1px solid color-mix(in srgb,var(--tc,var(--ac1)) 40%,transparent);
+  transition:background .15s,border-color .15s;white-space:nowrap;
+}
+.case-link:hover,.case-link:focus-visible{
+  background:color-mix(in srgb,var(--tc,var(--ac1)) 10%,transparent);
+  border-color:var(--tc,var(--ac1));
+}
+.case-cta-note{font-size:0.74rem;color:var(--dim)}
 @media(max-width:700px){.cases-grid{grid-template-columns:1fr}}
 
 /* ── STACK.YAML ─────────────────────────────────── */
@@ -1538,6 +1551,10 @@ body{background-image:none}
         <div class="case-row">
           <div class="case-lbl">Result</div>
           <div class="case-txt">Datacenter-side issue identified and remediated. <strong>Environment stabilized within 2 days.</strong></div>
+        </div>
+        <div class="case-cta">
+          <a class="case-link" href="case-studies/azure-unhealthy-node/">Replay this incident ↗</a>
+          <span class="case-cta-note">Interactive walkthrough on an architecture map</span>
         </div>
       </div>
     </div>
@@ -2322,6 +2339,7 @@ function trackClick(e){
   const href=a.getAttribute('href')||'',where=a.closest('.side')?'sidebar':'contact';
   if(a.matches('.cred-card'))track('cert-verify-'+slug(a.querySelector('.cred-name').textContent));
   else if(a.matches('.pm-link'))track('github-project-'+slug(document.getElementById('pmName').textContent));
+  else if(a.matches('.case-link'))track('case-replay-'+slug(a.closest('.case-card').querySelector('.case-title').textContent));
   else if(a.hasAttribute('download'))track('resume-download-'+(a.closest('.hero-ctas')?'overview':'contact'));
   else if(a.matches('.hero-ctas a[href="#contact"]'))track('contact-say-hello');
   else if(href.startsWith('mailto:'))track('contact-email');
