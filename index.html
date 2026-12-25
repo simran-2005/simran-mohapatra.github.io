@@ -7,6 +7,7 @@
   <meta name="description" content="Cloud Engineer focused on cloud infrastructure, reliability, and platform engineering: Azure production operations, incident response, automation, AWS and Terraform. MEng Cloud Engineering at University of Maryland."/>
   <meta name="theme-color" content="#f8f6f1"/>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4a189f820ec1452c8c636a6b0f7e5f8d"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- PostHog: set your key in posthog-init.js --><script src="posthog-init.js"></script>
   <!-- GoatCounter: visits and click events --><script data-goatcounter="https://simranm.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -2335,6 +2336,7 @@ route();
 const slug=t=>t.split(' — ')[0].trim().toLowerCase().replace(/[^a-z0-9]+/g,'-');
 function track(name){
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:name,title:name,event:true});
+  if(window.phCapture)window.phCapture(name);
 }
 function trackClick(e){
   if(e.type==='auxclick'&&e.button!==1)return;
